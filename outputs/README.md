@@ -23,5 +23,5 @@ guesses reach different solutions (`spread` between 9 and 30): `φ` = 2 and 3 at
 at `y` = 0.01; this is the multiplicity of Section 8. In six cases the path does not return to the steady state
 within the 600 periods of the program (`x_end` far above one): `φ` = 5 at `y` = 0.0001, and `φ` = 10 at `y` = 0.0001
 and 0.01. For these cases the program does not show convergence; a longer horizon was not tried. The solver
-prints overflow warnings while it iterates in some of these cases; they are not kept in the file. The paper's
+prints overflow warnings during the run; they are not kept in the file. The paper's
 statement about `φ = 2` rests on `box.txt`.
