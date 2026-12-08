@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Pib}{\bar\Pi}
+\newcommand{\E}{\mathbb{E}}
+
+\title{An Invariant Price Range for the Nonlinear Calvo Model}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We study the nonlinear Calvo pricing block when the marginal utility of nominal spending is held constant, as it is under an interest-rate peg. We ask whether a price path exists, and converges, from an arbitrary initial price level and an arbitrary initial price dispersion. The difficulty is that the reset-price map is decreasing (higher reset prices lower demand and marginal cost), so monotone fixed-point arguments do not apply, and price dispersion enters marginal cost through a backward-looking state for which direct bounds explode. A change of variables removes both problems. In the integrals $X=\int p^{1-\eta}$ and $D=\int p^{-\eta}$ the Calvo recursion is linear, and the reset condition becomes a weighted mean of a power of $R=D/X$, which is itself a weighted mean of reciprocal prices. Two mean properties then give an invariant range for reset prices that depends only on the initial state. With log utility the range is $[m^{-\varphi^2},m^{\varphi}]$, where $m$ is initial dispersion divided by the initial normalized price level, and it is invariant whenever the Frisch elasticity $1/\varphi$ is at least one. With CRRA utility a symmetric range is invariant whenever $\varphi(1+|1-1/\sigma|)\le 1$. The range yields existence by the Schauder--Tychonoff theorem, convergence to the steady state, uniqueness from the steady state, and a deep-deflation lemma: as the initial price level goes to zero, every solution's inflation goes to the Calvo ceiling $\theta^{-1/(\eta-1)}$, uniformly. We explain why no range of this form exists when the Frisch elasticity is below one, and report numerical checks.
+
+\medskip
+\noindent\textbf{Keywords:} Calvo pricing; price dispersion; nonlinear New Keynesian model; existence of
+equilibrium; interest-rate peg; deflation.
+
+\noindent\textbf{JEL codes:} E31, E52, C62.
+\end{abstract}
+
+\section{Introduction}
+
+The Calvo model (\hyperlink{cite.calvo1983}{Calvo}, \hyperlink{cite.calvo1983}{1983}) is the workhorse of New Keynesian analysis, and its nonlinear form, with price dispersion as a state variable (\hyperlink{cite.yun1996}{Yun}, \hyperlink{cite.yun1996}{1996}), is the standard object for welfare analysis and for studying large deviations from a steady state (\hyperlink{cite.bw2005}{Benigno and Woodford}, \hyperlink{cite.bw2005}{2005}; \hyperlink{cite.sgu2007}{Schmitt-Groh{\'e} and Uribe}, \hyperlink{cite.sgu2007}{2007}; \hyperlink{cite.as2014}{Ascari and Sbordone}, \hyperlink{cite.as2014}{2014}). Most analysis works near a zero-inflation or trend-inflation steady state. Some questions, however, need the block far from any steady state: from a price level far below or above its long-run value, and with an arbitrary inherited dispersion of relative prices. Examples are deep deflationary deviations in sequential games between private agents and a government (\hyperlink{cite.ack2010}{Atkeson et~al.}, \hyperlink{cite.ack2010}{2010}; \hyperlink{cite.bassetto2002}{Bassetto}, \hyperlink{cite.bassetto2002}{2002}), large shocks at the zero lower bound (\hyperlink{cite.ew2003}{Eggertsson and Woodford}, \hyperlink{cite.ew2003}{2003}; \hyperlink{cite.werning2011}{Werning}, \hyperlink{cite.werning2011}{2011}), and the transition after a disinflation from high trend inflation.
+
+This paper gives an existence and convergence result for that problem. It fixes the marginal utility of a dollar, $\lambda=u'(c)/P$, at a constant, which is what the household Euler equation implies under a nominal interest-rate peg $\beta(1+i)=1$. It then asks for a sequence of reset prices that is optimal for firms given the demand and marginal cost the sequence itself generates, starting from any normalized price level $y>0$ and any inherited dispersion $\Delta_{-1}\ge 1$.
+
+Two obstacles make the problem harder than it looks.
+\begin{enumerate}[leftmargin=*]
+\item The reset-price map is \emph{decreasing}: if future reset prices are higher, the future price level is higher, real demand for a given nominal spending is lower, labor and marginal cost are lower, and today's optimal reset price falls. Tarski's theorem therefore does not apply.
+\item Price dispersion $\Delta$ enters marginal cost through labor, $N=c\Delta$, and it is a backward-looking state. A crude bound on dispersion along a path whose prices lie in $[z_{\min},\bar X]$ involves $(\bar X/z_{\min})^{\eta}$, which in turn feeds into an upper bound on reset prices that exceeds $\bar X$. No fixed product of intervals maps into itself under such bounds.
+\end{enumerate}
+
+The contribution is a change of variables that removes both obstacles. Write $X_s=\int_0^1 p_{i,s}^{1-\eta}di$ and $D_s=\int_0^1 p_{i,s}^{-\eta}di$ for the two price integrals, in units of the steady-state price. Both are linear in the Calvo recursion. Dispersion is $\Delta=D X^{-\eta/(1-\eta)}$, and the term that dispersion contributes to marginal cost becomes a power of $R_s=D_s/X_s$, which is a sales-weighted mean of reciprocal prices. Two \emph{mean properties} follow. The variable $R_t$ is a weighted mean of the inherited value $m=\Delta_{-1}/y$ and of the reciprocals of all reset prices so far (M1). Each reset price is a weighted mean of future values of $R^{\varphi}$, with geometrically bounded weights (M2). Putting these together gives an interval $I(m)$, depending only on the initial state, that the reset map sends into itself whenever the Frisch elasticity $1/\varphi$ is at least one (Lemma~\ref{lem:box}). With CRRA utility the same logic gives a symmetric interval under the condition $\varphi(1+|1-1/\sigma|)\le1$ (Lemma~\ref{lem:boxsigma}).
+
+From the invariant range follow existence (Theorem~\ref{thm:exist}, by the Schauder--Tychonoff theorem on a product of compact intervals), convergence to the steady state (Theorem~\ref{thm:exist}), the fact that every bounded solution lies in the range when the condition is strict (Proposition~\ref{prop:allin}), and uniqueness of the solution that starts at the steady state (Proposition~\ref{prop:unique}). A separate \emph{deep-deflation lemma} (Lemma~\ref{lem:deep}) holds for every Frisch elasticity with log utility: as $y\to0$, each reset price relative to $y$ goes to infinity, uniformly over solutions, so inflation goes to the Calvo ceiling $\Pib=\theta^{-1/(\eta-1)}$ in every period. Consequently, the nominal present value of any stream of capped taxes diverges after a deep enough deflation whenever $\beta\Pib\ge1$ (Corollary~\ref{cor:value}). This is the property used in the companion paper on fiscal selection in a sticky-price game (\hyperlink{cite.companion}{Atashbar}, \hyperlink{cite.companion}{2026}).
+
+The results are sharp in one respect and not in another. Ranges of this form do not exist for $\varphi>1$ (Remark~\ref{rem:phi}); the algebra that closes the range forces its ends apart. Solutions nevertheless exist and converge numerically at $\varphi=2$, so the range is a sufficient tool rather than a boundary for existence. Global uniqueness from an arbitrary initial state is open.
+
+\section{Related literature}
+
+\paragraph{Price dispersion in the Calvo model.} The law of motion for dispersion and its role in the aggregate production function are due to \hyperlink{cite.yun1996}{Yun} (\hyperlink{cite.yun1996}{1996}). \hyperlink{cite.bw2005}{Benigno and Woodford} (\hyperlink{cite.bw2005}{2005}) derive welfare-based loss functions around a distorted steady state with dispersion as a state. \hyperlink{cite.sgu2007}{Schmitt-Groh{\'e} and Uribe} (\hyperlink{cite.sgu2007}{2007}) compute optimal simple rules in a nonlinear model with dispersion. \hyperlink{cite.dn2010}{Damjanovic and Nolan} (\hyperlink{cite.dn2010}{2010}) show how relative-price distortions generate inflation persistence. \hyperlink{cite.as2014}{Ascari and Sbordone} (\hyperlink{cite.as2014}{2014}) survey the macroeconomics of trend inflation, including the fact that the Calvo model has no steady state when trend inflation is at or above $\theta^{-1/(\eta-1)}$, the ceiling that appears here as the maximal one-period inflation rate, and the way dispersion grows with trend inflation. \hyperlink{cite.cgw2012}{Coibion et~al.} (\hyperlink{cite.cgw2012}{2012}) quantify the welfare cost of dispersion when choosing an inflation target. \hyperlink{cite.yun2005}{Yun} (\hyperlink{cite.yun2005}{2005}) studies optimal monetary policy when the economy inherits a dispersion of relative prices. This work studies the block near a steady state or along particular policy paths, linearized or solved numerically. The present paper gives global existence and convergence results from arbitrary initial conditions, under a constant marginal utility of nominal spending.
+
+\paragraph{Fixed-point methods.} The reset map is not monotone, so lattice methods do not apply. We use the Schauder--Tychonoff theorem on a compact convex subset of $\mathbb{R}^{\mathbb{N}}$ with the product topology (\hyperlink{cite.gd2003}{Granas and Dugundji}, \hyperlink{cite.gd2003}{2003}). The work is in finding a compact convex set the map preserves; once found, continuity follows from geometric decay of the weights.
+
+\paragraph{Applications.} The question arises in sequential games about the fiscal theory of the price level (\hyperlink{cite.leeper1991}{Leeper}, \hyperlink{cite.leeper1991}{1991}; \hyperlink{cite.sims1994}{Sims}, \hyperlink{cite.sims1994}{1994}; \hyperlink{cite.woodford1994}{Woodford}, \hyperlink{cite.woodford1994}{1994}, \hyperlink{cite.woodford1995}{1995}; \hyperlink{cite.cochrane2023}{Cochrane}, \hyperlink{cite.cochrane2023}{2023}). There a government strategy must leave an equilibrium continuation after every history, including histories in which resetting firms have driven the price level far below its target (\hyperlink{cite.bassetto2002}{Bassetto}, \hyperlink{cite.bassetto2002}{2002}, \hyperlink{cite.bassetto2005}{2005}; \hyperlink{cite.ack2010}{Atkeson et~al.}, \hyperlink{cite.ack2010}{2010}); \hyperlink{cite.alwz2026}{Angeletos et~al.} (\hyperlink{cite.alwz2026}{2026}) pose the question of equilibrium selection by fiscal policy in a New Keynesian model. The companion paper (\hyperlink{cite.companion}{Atashbar}, \hyperlink{cite.companion}{2026}) uses the results here to extend a fiscal-selection theorem from linear to curved labor cost. Large deviations at the zero lower bound (\hyperlink{cite.ew2003}{Eggertsson and Woodford}, \hyperlink{cite.ew2003}{2003}; \hyperlink{cite.werning2011}{Werning}, \hyperlink{cite.werning2011}{2011}) raise the same question when the policy rate is fixed for a long period. Textbook treatments of the Calvo block are in \hyperlink{cite.woodford2003}{Woodford} (\hyperlink{cite.woodford2003}{2003}) and \hyperlink{cite.gali2015}{Gal{\'i}} (\hyperlink{cite.gali2015}{2015}).
+
+\section{The Calvo block}\label{sec:block}
+
+\paragraph{Environment.} A continuum of firms $i\in[0,1]$ produces differentiated goods with $y_i=n_i$. Final demand for good $i$ is $c\,(p_i/P)^{-\eta}$, $\eta>1$, with $P^{1-\eta}=\int p_i^{1-\eta}di$. Each period a firm keeps its price with probability $\theta\in(0,1)$ and resets otherwise. There is no indexation. A representative household has period utility $u(c)-v(N)$ with $u(c)=c^{1-\sigma}/(1-\sigma)$ ($\log c$ when $\sigma=1$) and $v(N)=\chi N^{1+\varphi}/(1+\varphi)$, $\varphi>0$, so the Frisch elasticity is $1/\varphi$. The labor market is common, so the nominal wage is $W=v'(N)/\lambda$ with $\lambda=u'(c)/P$. Labor is $N=c\Delta$, where $\Delta=\int (p_i/P)^{-\eta}di\ge1$ is price dispersion.
+
+\paragraph{Constant marginal utility of nominal spending.} Throughout, $\lambda_s=\lambda$ for all $s\ge0$. Under a peg $\beta(1+i)=1$ this is exactly the household Euler equation; more generally it describes any continuation along which the real return on nominal bonds equals the rate of time preference in utility terms.
+
+\paragraph{Reset condition.} A resetting firm maximizes $\sum_k(\beta\theta)^k\lambda_{s+k}(p-W_{s+k})c_{s+k}P_{s+k}^{\eta}p^{-\eta}$, so
+\begin{equation}\label{eq:reset}
+p_s^* = \mu\,\frac{\sum_k(\beta\theta)^k\lambda_{s+k}c_{s+k}P_{s+k}^{\eta}W_{s+k}}{\sum_k(\beta\theta)^k\lambda_{s+k}c_{s+k}P_{s+k}^{\eta}},\qquad \mu=\frac{\eta}{\eta-1}.
+\end{equation}
+With $\lambda$ constant, $c=(\lambda P)^{-1/\sigma}$. Let $\bar p$ solve $\bar p^{1+\varphi/\sigma}=\mu\chi\lambda^{-1-\varphi/\sigma}$; it is the steady-state price for this $\lambda$. Normalize $x_s=P_s/\bar p$ and $z_s=p_s^*/\bar p$, and let $y=P_{-1}/\bar p$ be the inherited normalized price level. Substituting $W=\chi(c\Delta)^{\varphi}/\lambda$ into \eqref{eq:reset} gives the system
+\begin{align}
+z_s &= \sum_{k\ge0}\omega_{s,k}\,q_{s+k}, \qquad \omega_{s,k}=\frac{(\beta\theta)^k x_{s+k}^{\eta-1/\sigma}}{\sum_{j\ge0}(\beta\theta)^jx_{s+j}^{\eta-1/\sigma}},\qquad q_t=\big(\Delta_t x_t^{-1/\sigma}\big)^{\varphi},\label{eq:R}\\
+x_s^{1-\eta}&=\theta x_{s-1}^{1-\eta}+(1-\theta)z_s^{1-\eta},\label{eq:P}\\
+\Delta_s &= (1-\theta)(z_s/x_s)^{-\eta}+\theta(x_s/x_{s-1})^{\eta}\Delta_{s-1},\label{eq:D}
+\end{align}
+for $s\ge0$, with $x_{-1}=y$ and $\Delta_{-1}\ge1$ given. The steady state is $x=z=\Delta=1$. A \emph{solution} from $(y,\Delta_{-1})$ is a positive sequence $(z_s)$ such that the sums in \eqref{eq:R} converge and \eqref{eq:R}--\eqref{eq:D} hold. A solution is \emph{bounded} if $\log z_s$ is bounded above and below. Under linear labor cost ($\varphi=0$) the system collapses: $q\equiv1$, so $z\equiv1$ and the price level converges monotonically to $\bar p$ from any $y$.
+
+\paragraph{The Calvo ceiling.} From \eqref{eq:P}, $x_s^{1-\eta}\ge\theta x_{s-1}^{1-\eta}$, so $x_s\le\Pib x_{s-1}$ with $\Pib=\theta^{-1/(\eta-1)}$, whatever the reset price. Equivalently $\theta\Pib^{\eta-1}=1$. The ceiling is approached only as reset prices go to infinity.
+
+\section{A change of variables and two mean properties}\label{sec:cov}
+
+\begin{lemma}[Linear Calvo recursion]\label{lem:linear}
+Let $X_s=x_s^{1-\eta}$ and $D_s=\Delta_s x_s^{-\eta}$. Then
+\[
+X_s=\theta X_{s-1}+(1-\theta)z_s^{1-\eta},\qquad D_s=\theta D_{s-1}+(1-\theta)z_s^{-\eta},
+\]
+with $X_{-1}=y^{1-\eta}$ and $D_{-1}=\Delta_{-1}y^{-\eta}$.
+\end{lemma}
+\begin{proof}
+$X_s$ and $D_s$ are the integrals $\int p^{1-\eta}$ and $\int p^{-\eta}$ over firms' normalized prices: $\Delta x^{-\eta}=\int(p/x)^{-\eta}x^{-\eta}=\int p^{-\eta}$. A fraction $\theta$ of firms keeps last period's price and a fraction $1-\theta$ posts $z_s$. Equation \eqref{eq:D} is the second identity multiplied by $x_s^{\eta}$. \end{proof}
+
+Let $R_s=D_s/X_s=\Delta_s/x_s$. It is the mean of $1/p$ weighted by sales $p^{1-\eta}$: labor per unit of nominal sales. Then $q_t=(R_tx_t^{\gamma})^{\varphi}$ with $\gamma=1-1/\sigma$; for log utility $q_t=R_t^{\varphi}$.
+
+\begin{lemma}[Mean properties]\label{lem:means}
+For every positive sequence $(z_s)$:
+\begin{enumerate}[label=(M\arabic*),leftmargin=*]
+\item $R_t$ is a weighted mean of $m\equiv\Delta_{-1}/y$, with weight proportional to $\theta^{t+1}y^{1-\eta}$, and of $1/z_r$ for $0\le r\le t$, with weights proportional to $(1-\theta)\theta^{t-r}z_r^{1-\eta}$.
+\item With log utility, $z_s$ is a weighted mean of $R_{s+k}^{\varphi}$, $k\ge0$, with weights satisfying $\omega_{s,k}\le\beta^k$ and $\omega_{s,0}\ge1-\beta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(M1): iterate Lemma~\ref{lem:linear}: $X_t=\theta^{t+1}y^{1-\eta}+\sum_{r\le t}(1-\theta)\theta^{t-r}z_r^{1-\eta}$ and $D_t=\theta^{t+1}y^{1-\eta}\cdot m+\sum_{r\le t}(1-\theta)\theta^{t-r}z_r^{1-\eta}\cdot z_r^{-1}$. (M2): with $\sigma=1$ the weights are proportional to $(\beta\theta)^kx_{s+k}^{\eta-1}$. By the Calvo ceiling $x_{s+k}\le\Pib^kx_s$, and $\theta\Pib^{\eta-1}=1$, so the $k$th unnormalized weight is at most $\beta^k$ times the first. Hence $\omega_{s,k}\le\beta^k\omega_{s,0}\le\beta^k$, and $\omega_{s,0}\ge1/\sum_k\beta^k=1-\beta$.
+\end{proof}
+
+\section{The invariant range with log utility}\label{sec:log}
+
+\begin{lemma}[Invariant range]\label{lem:box}
+Let $\sigma=1$ and $0<\varphi\le1$. Define
+\[
+I(m)=[m^{-\varphi^2},\,m^{\varphi}]\ \text{if } m\ge1,\qquad I(m)=[m^{\varphi},\,m^{-\varphi^2}]\ \text{if } m<1.
+\]
+If every $z_r$ lies in $I(m)$, then every $R_t$ lies in $[\min(m,1/b),\max(m,1/a)]$ and every $(Tz)_s\equiv\sum_k\omega_{s,k}R_{s+k}^{\varphi}$ lies in $I(m)$, where $[a,b]=I(m)$. So the reset map $T$ sends $I(m)^{\mathbb{N}}$ into itself.
+\end{lemma}
+\begin{proof}
+By (M1), $R_t$ is a mean of $m$ and of numbers $1/z_r\in[1/b,1/a]$, which gives the first claim. By (M2), $(Tz)_s$ is a mean of $R^{\varphi}$, so it lies in $[\min(m,1/b)^{\varphi},\max(m,1/a)^{\varphi}]$. Take $m\ge1$. Then $\min(m,m^{-\varphi})^{\varphi}=m^{-\varphi^2}$, and $\max(m,m^{\varphi^2})^{\varphi}=m^{\varphi}$ because $\varphi^2\le1$. The case $m<1$ is symmetric.
+\end{proof}
+
+\begin{theorem}[Existence and convergence]\label{thm:exist}
+Let $\sigma=1$ and $0<\varphi\le1$ (Frisch elasticity at least one). From every $(y,\Delta_{-1})$ with $y>0$ and $\Delta_{-1}\ge1$:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item a solution exists with every $z_s\in I(m)$;
+\item every solution with $z_s\in I(m)$ for all $s$ converges: $z_s\to1$, $R_s\to1$, $x_s\to1$ and $\Delta_s\to1$.
+\end{enumerate}
+Consumption $c=1/(\lambda P)$ and labor are bounded along such a solution.
+\end{theorem}
+\begin{proof}
+(a) $K=I(m)^{\mathbb{N}}$ is compact (Tychonoff) and convex in $\mathbb{R}^{\mathbb{N}}$ with the product topology, and $T(K)\subset K$ by Lemma~\ref{lem:box}. Write $(Tz)_s$ as the ratio of $\sum_k(\beta\theta)^k(x_{s+k}/x_s)^{\eta-1}R_{s+k}^{\varphi}$ to $\sum_k(\beta\theta)^k(x_{s+k}/x_s)^{\eta-1}$. Each term of either series depends on finitely many $z_r$ and is continuous in them. By the Calvo ceiling the $k$th term of the second series is at most $\beta^k$, and $R^{\varphi}$ is bounded on $K$, so both series converge uniformly on $K$ and are continuous in the product topology. The second series is at least its first term, which is one. So $(Tz)_s$ is continuous. By the Schauder--Tychonoff theorem (\hyperlink{cite.gd2003}{Granas and Dugundji}, \hyperlink{cite.gd2003}{2003}, \S7) $T$ has a fixed point in $K$.
+
+(b) Let $A=\liminf z_s$ and $B=\limsup z_s$, both in $I(m)$. In (M1) the weights on $m$ and on any finite set of early resets go to zero as $t\to\infty$, because $X_t$ is bounded below on $K$ while those weights decay like $\theta^t$. So $\limsup R_t\le1/A$ and $\liminf R_t\ge1/B$. By (M2), $B\le A^{-\varphi}$ and $A\ge B^{-\varphi}$. If $\varphi<1$: $\log B\le-\varphi\log A\le\varphi^2\log B$, which forces $\log B\le0$; symmetrically $\log A\ge0$; so $A=B=1$. If $\varphi=1$ the same algebra gives only $AB=1$. On $K$ the current resetters carry weight at least some $\underline c>0$ in $R_s$, because $z_s$ is bounded and $X_s$ is bounded above; and $\omega_{s,0}\ge1-\beta$. So in $z_s=\sum_k\omega_{s,k}R_{s+k}$ the number $1/z_s$ carries a weight $\delta_s\ge\delta\equiv(1-\beta)\underline c$, and all the other terms are at most $1/A+o(1)$. Take a subsequence with $z_s\to B$. Since $1/B\le1/A$, replacing the weight $\delta_s$ by the smaller $\delta$ keeps the inequality, which gives $B\le(1-\delta)/A+\delta/B$. Symmetrically, along a subsequence with $z_s\to A$, $A\ge(1-\delta)/B+\delta/A$. Multiplying by $AB$ gives $AB^2\le(1-\delta)B+\delta A$ and $A^2B\ge(1-\delta)A+\delta B$. With $AB=1$ these read $B\le(1-\delta)B+\delta A$ and $A\ge(1-\delta)A+\delta B$, so $\delta(B-A)\le0$, hence $A=B=1$. Then $R_t\to1$ by (M1), $x_t\to1$ by \eqref{eq:P}, and $\Delta_t=R_tx_t\to1$.
+\end{proof}
+
+\begin{remark}[Why the range fails for a Frisch elasticity below one]\label{rem:phi}
+For $\varphi>1$ the same two steps send an interval $[a,b]$ containing $m$ and $1$ to $[\min(m,1/b)^{\varphi},\max(m,1/a)^{\varphi}]$. For this to lie in $[a,b]$ with $m\ge1$ one needs $b\ge m^{\varphi}$ and $a\le b^{-\varphi}\le m^{-\varphi^2}$, and then $b\ge a^{-\varphi}\ge m^{\varphi^3}$, and so on: the ends diverge. No interval of this form is invariant. This is the algebraic reason the crude dispersion bounds discussed in the introduction cannot close. Numerically, solutions still exist, converge and lie inside $I(m)$ at $\varphi=2$ (Section~\ref{sec:num}); so the obstruction is to this proof, not to existence.
+\end{remark}
+
+\section{CRRA utility}\label{sec:crra}
+
+With $\sigma\ne1$ the weights in \eqref{eq:R} are proportional to $(\beta\theta)^kx_{s+k}^{\eta-1/\sigma}$ and $q=(Rx^{\gamma})^{\varphi}$ with $\gamma=1-1/\sigma$. The ceiling argument for (M2) no longer gives a fixed geometric rate: $\beta\theta\Pib^{\eta-1/\sigma}=\beta\Pib^{\gamma}$ can exceed one (it is about $1.02$ at $\sigma=2$ with $\beta=0.99$, $\theta=0.75$, $\eta=6$). The range must therefore also bound $x$. Write $\ell_y=\log y$, $\ell_m=\log m$ and $L=\max(|\ell_m|,|\ell_y|)$.
+
+\begin{lemma}[Symmetric invariant range]\label{lem:boxsigma}
+Let $\kappa\equiv\varphi(1+|1-1/\sigma|)\le1$. If every $\log z_r$ lies in $[-L,L]$, so does every $\log(Tz)_s$.
+\end{lemma}
+\begin{proof}
+$x$ is a CES mean of $y$ and of the $z_r$, so $\log x\in[\min(\ell_y,-L),\max(\ell_y,L)]=[-L,L]$. By (M1), $\log R\in[-L,L]$. So $\log q=\varphi(\log R+\gamma\log x)\in[-\kappa L,\kappa L]\subset[-L,L]$, and $(Tz)_s$, a weighted mean of $q$, lies in $[e^{-L},e^{L}]$.
+\end{proof}
+
+\begin{proposition}[All bounded solutions lie in the range]\label{prop:allin}
+If $\kappa<1$, every bounded solution has $\log z_s\in[-L,L]$ for all $s$.
+\end{proposition}
+\begin{proof}
+Let $S=\sup_s|\log z_s|$, which is finite, and let $G=\max(L,S)$. The steps of Lemma~\ref{lem:boxsigma}, read as necessary conditions, apply with $G$ in place of $L$: $x$ is a CES mean of $y$ and of the $z_r$, so $|\log x|\le G$; by (M1), $|\log R|\le G$; so $|\log q|\le\varphi(1+|\gamma|)G=\kappa G$. Each $z_s$ is a weighted mean of values of $q$, so $S\le\kappa G$. If $S>L$, then $G=S>0$ and $S\le\kappa S<S$, which is impossible. So $S\le L$.
+\end{proof}
+
+\begin{theorem}[Existence and convergence, CRRA]\label{thm:existsigma}
+If $\kappa\le1$, a solution with $\log z_s\in[-L,L]$ exists from every $(y,\Delta_{-1})$. If $\kappa<1$, every bounded solution converges to the steady state.
+\end{theorem}
+\begin{proof}
+Existence: on the range, $\omega_{s,k}\le(\beta\theta)^k(x_{s+k}/x_s)^{\eta-1/\sigma}\le(\beta\theta)^ke^{2L|\eta-1/\sigma|}$, so the tails are geometric at rate $\beta\theta$ with a constant depending on $L$, and Schauder--Tychonoff applies as in Theorem~\ref{thm:exist}. Convergence: let $A$ and $B$ be the liminf and limsup of $\log z$. Eventually $\log x\in[A,B]$ and $\log R\in[-B,-A]$ up to vanishing terms. For $\gamma\ge0$ this gives $(1-\varphi\gamma)B\le-\varphi A$ and $(1-\varphi\gamma)(-A)\le\varphi B$; for $\gamma<0$ it gives $B\le-\kappa A$ and $-A\le\kappa B$. In both cases $B\le c^2B$ with $c<1$, so $B\le0\le A$, and $A=B=0$.
+\end{proof}
+
+With $\sigma=1$ the condition is $\varphi\le1$ again; the range $I(m)$ of Lemma~\ref{lem:box} is the sharper form for that case. Examples: $\sigma=2$ needs a Frisch elasticity above $1.5$; $\sigma=0.5$ needs one above $2$.
+
+\section{Deep deflations and the value of capped taxes}\label{sec:deep}
+
+\begin{lemma}[Deep deflations]\label{lem:deep}
+Let $\sigma=1$ and $\varphi>0$ be arbitrary, or let $\kappa<1$. Fix $\Delta_{-1}$. For each $k\ge0$, $z_k/y\to\infty$ as $y\to0$, uniformly over all solutions in the first case and over all bounded solutions in the second. Hence $x_k/y\to\Pib^{k+1}$.
+\end{lemma}
+\begin{proof}
+Log utility, by induction on $k$. Suppose $z_k\le Ky$ along a sequence $y\to0$. By the induction hypothesis $z_j/y\to\infty$ for $j<k$, so in (M1) the sales weights $z_j^{1-\eta}$ of earlier resets are $o(y^{1-\eta})$, while the inherited prices carry weight $\theta^{k+1}y^{1-\eta}$. So $R_k$ is, up to a factor tending to one, a mean of $m\ge1/y$ and $1/z_k\ge1/(Ky)$, and $R_k\ge\tfrac12(\max(1,K)y)^{-1}$ for small $y$. By (M2), $z_k\ge(1-\beta)R_k^{\varphi}\ge(1-\beta)2^{-\varphi}(\max(1,K)y)^{-\varphi}$, which exceeds $Ky$ once $y$ is small. The bounds do not depend on the solution, and the argument uses only (M1) and (M2), which hold for every solution, bounded or not. Then \eqref{eq:P} gives $(x_k/y)^{1-\eta}=\theta^{k+1}+o(1)$.
+
+CRRA with $\kappa<1$: $q\ge x^{-\varphi/\sigma}$ because $\Delta\ge1$, and every bounded solution has $\sup x\le e^{L}$ by Proposition~\ref{prop:allin}, so $z_k\ge e^{-L\varphi/\sigma}$. As $y\to0$, $L=\log(\Delta_{-1}/y)$, so $z_k/y\ge\Delta_{-1}^{-\varphi/\sigma}y^{\varphi/\sigma-1}\to\infty$, using $\varphi<\sigma$, which $\kappa<1$ implies.
+\end{proof}
+
+\begin{corollary}[Unbounded value of capped taxes]\label{cor:value}
+Under the conditions of Lemma~\ref{lem:deep}, if $\beta\Pib\ge1$ then the nominal present value of a unit tax stream relative to the inherited price level, $\sum_k\beta^kx_k/y$, goes to infinity as $y\to0$, uniformly over the solutions covered by Lemma~\ref{lem:deep}.
+\end{corollary}
+\begin{proof}
+Truncate the sum at any $K$ and apply Lemma~\ref{lem:deep} term by term: the truncated sum tends to $\sum_{k\le K}\beta^k\Pib^{k+1}$, which grows without bound in $K$ when $\beta\Pib\ge1$.
+\end{proof}
+
+\begin{proposition}[Uniqueness from the steady state]\label{prop:unique}
+Let $\sigma=1$ and $0<\varphi\le1$. From $y=\Delta_{-1}=1$ the only bounded solution is $z\equiv1$.
+\end{proposition}
+\begin{proof}
+Let $b=\sup z$ and $a=\inf z$, both finite and positive. With $m=1$, (M1) puts every $R_t$ in $[\min(1,1/b),\max(1,1/a)]$, and (M2) gives $b\le\max(1,1/a)^{\varphi}$ and $a\ge\min(1,1/b)^{\varphi}$. If $b\le1$, the second inequality gives $a\ge1$, so $a=b=1$. Suppose $b>1$. Then $a<1$, $b\le a^{-\varphi}$ and $a\ge b^{-\varphi}$, so $\log b\le\varphi^2\log b$. For $\varphi<1$ this is impossible. For $\varphi=1$ it gives $ab=1$, so every $R_t\le b$. As in the proof of Theorem~\ref{thm:exist}(b), the number $1/z_s$ carries a weight of at least some $\delta>0$ in $z_s=\sum_k\omega_{s,k}R_{s+k}$, because the solution is bounded; so $z_s\le(1-\delta)b+\delta/z_s$. Along a subsequence with $z_s\to b$ this gives $b\le(1-\delta)b+\delta/b$, that is $b\le1$, a contradiction.
+\end{proof}
+
+Near the steady state the block is the textbook linear one. With log utility and $\lambda$ fixed, $\hat c=-\hat p$ and inflation satisfies $\pi_s=\beta\pi_{s+1}-\tilde\kappa\hat p_s$ with $\tilde\kappa=(1-\theta)(1-\beta\theta)(1+\varphi)/\theta$. The stable root $\rho\in(0,1)$ of $\beta\rho^2-(1+\beta+\tilde\kappa)\rho+1=0$ gives the unique bounded solution $\hat p_s=\rho^{s+1}\hat p_{-1}$ of the linearized block, so to first order uniqueness also holds near the steady state. Global uniqueness from an arbitrary initial state is open.
+
+\section{Numerical checks}\label{sec:num}
+
+We solve \eqref{eq:R}--\eqref{eq:D} by damped fixed-point iteration on $\log z$, truncated at 600 periods with a steady-state tail, at $\beta=0.99$, $\theta=0.75$, $\eta=6$ (so $\Pib=1.0592$) and $\sigma=1$. Table~\ref{tab:box} reports, for each case, whether the computed path lies inside $I(m)$, the first reset relative to the inherited price level, and the first-period inflation $x_0/y$.
+
+\input{box_table.tex}
+
+Three findings. Every computed path lies inside $I(m)$, including at $\varphi=2$, where Lemma~\ref{lem:box} does not apply. The upper end of the range is close to tight after deep deflations: the first reset is close to $m^{\varphi}$. And $z_0/y$ is very large for small $y$, so first-period inflation equals the Calvo ceiling to the printed precision, as Lemma~\ref{lem:deep} predicts. Separately, the iteration was started from several guesses. With three starting guesses at seven values of $y$ from $10^{-3}$ to $10$ ($\varphi\in\{0.5,1\}$, $\Delta_{-1}\in\{1,2\}$), and with two random starting guesses per point on a 60-point grid of $y$ from $10^{-4}$ to $20$ ($\varphi\in\{0.5,1\}$, $\Delta_{-1}\in\{1,1.3,3\}$), all iterations reached the same solution, with a largest difference of $10^{-8}$ in the log of the first-period price level, and first-period inflation was non-increasing in $y$. For CRRA utility at $(\sigma,\varphi)\in\{(2,0.5),(2,0.6),(0.5,0.4),(0.5,0.45)\}$ every path converges and stays in the symmetric range; at $(2,1)$ and $(0.5,1)$, outside the condition, solutions still converge but leave the range.
+
+\section{Use in a fiscal-selection argument}\label{sec:app}
+
+The application that motivated these results is a sequential game between households, Calvo firms and a government that holds a nominal interest-rate peg and taxes up to a cap. A strategy that selects one equilibrium must leave an equilibrium continuation after every history, including histories in which resetting firms post very low prices. Four properties of the Calvo block are then needed:
+\begin{enumerate}[leftmargin=*]
+\item a constant-$\lambda$ continuation exists from every price level and dispersion (Theorems~\ref{thm:exist} and~\ref{thm:existsigma});
+\item it converges to the steady state, so that real debt stays bounded along it (the same theorems);
+\item after a deep enough deflation the present value of capped taxes along such a continuation is large enough to back any nominal debt (Corollary~\ref{cor:value}), which needs $\beta\Pib\ge1$;
+\item a re-anchored continuation can be chosen so that the deviant's reset price is not optimal on it, which uses the uniform statement of Lemma~\ref{lem:deep} with $k=0$.
+\end{enumerate}
+With linear labor cost all four are immediate, because the reset price is $\mu\chi/\lambda$ along any constant-$\lambda$ path. The results here extend them to curved labor cost with a Frisch elasticity of at least one under log utility, and to CRRA utility under $\kappa<1$. When prices are very sticky ($\beta\Pib<1$), the companion paper (\hyperlink{cite.companion}{Atashbar}, \hyperlink{cite.companion}{2026}) shows that no strategy that holds the peg with capped taxes keeps an equilibrium after every history. When $\beta\Pib\ge1$, the deep-deflation property is what lets a re-anchoring strategy do so.
+
+\section{Conclusion}
+
+Writing the Calvo block in the integrals $\int p^{1-\eta}$ and $\int p^{-\eta}$ makes the price recursion linear and turns the dispersion term in marginal cost into a mean of reciprocal prices. With a constant marginal utility of nominal spending, this gives an explicit invariant range for reset prices that depends only on the initial state, and with it existence, convergence, uniqueness from the steady state, and uniform behaviour after deep deflations. The open questions are a Frisch elasticity below one, where solutions exist numerically but no range of this form is invariant, global uniqueness, and paths along which the marginal utility of nominal spending varies, as it does when the policy rate moves.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude
+Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The
+Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
+step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results
+to pursue and set the standards of verification. Under that direction the AI systems were used to derive
+and check the proofs, to write the programs, to run the computations and to draft the text. The author is
+responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Every statement and every proof was derived again in a separate AI-assisted
+reading. That reading found no error in a statement. It completed steps in three proofs: the continuity
+argument and the case $\varphi=1$ in Theorem~\ref{thm:exist}, the proof of Proposition~\ref{prop:allin},
+which is now a single argument for both signs of $1-1/\sigma$, and the proof of
+Proposition~\ref{prop:unique}. It also defined a bounded solution, wrote the exponent in the proof of
+Theorem~\ref{thm:existsigma} with an absolute value, and stated Lemma~\ref{lem:deep} for all solutions
+under log utility, which is what its proof gives. The programs were run again on another occasion and reproduce the numbers of
+Section~\ref{sec:num}.
+
+\textbf{Limits:} The marginal utility of nominal spending is constant throughout, as under an interest-rate
+peg; paths along which it varies are not covered. The invariant range is proved for a Frisch elasticity of
+at least one with log utility, and under $\varphi(1+|1-1/\sigma|)\le1$ with CRRA utility. For a Frisch
+elasticity below one, existence and convergence are computed, not proved. Uniqueness is proved only from
+the steady state, among bounded solutions; from other initial states it is supported by the computations with several starting
+guesses and is otherwise open. The numerical checks use one calibration of $(\beta,\theta,\eta)$.
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{alwz2026}
+George-Marios Angeletos, Chen Lian, Christian~K. Wolf, and Dalton~Rongxuan
+  Zhang.
+\newblock Monetary-fiscal interactions: A reappraisal.
+\newblock NBER Working Paper 35642, National Bureau of Economic Research,
+  August 2026.
+\newblock Revised September 2026.
+
+\bibitem{as2014}
+Guido Ascari and Argia Sbordone.
+\newblock The macroeconomics of trend inflation.
+\newblock \emph{Journal of Economic Literature}, 52\penalty0 (3):\penalty0
+  679--739, 2014.
+\newblock \doi{10.1257/jel.52.3.679}.
+
+\bibitem{companion}
+Tohid Atashbar.
+\newblock Selecting the fiscal theory in a sticky-price game: Re-anchoring,
+  off-path booms and the price of nominal debt.
+\newblock Companion paper, 2026.
+\newblock Repository:
+  \url{https://github.com/tatashbar/fiscal-theory-sticky-price-game}.
+
+\bibitem{ack2010}
+Andrew Atkeson, V.~V. Chari, and Patrick~J. Kehoe.
+\newblock Sophisticated monetary policies.
+\newblock \emph{Quarterly Journal of Economics}, 125\penalty0 (1):\penalty0
+  47--89, 2010.
+\newblock \doi{10.1162/qjec.2010.125.1.47}.
+
+\bibitem{bassetto2002}
+Marco Bassetto.
+\newblock A game-theoretic view of the fiscal theory of the price level.
+\newblock \emph{Econometrica}, 70\penalty0 (6):\penalty0 2167--2195, 2002.
+\newblock \doi{10.1111/j.1468-0262.2002.00437.x}.
+
+\bibitem{bassetto2005}
+Marco Bassetto.
+\newblock Equilibrium and government commitment.
+\newblock \emph{Journal of Economic Theory}, 124\penalty0 (1):\penalty0
+  79--105, 2005.
+\newblock \doi{10.1016/j.jet.2004.06.001}.
+
+\bibitem{bw2005}
+Pierpaolo Benigno and Michael Woodford.
+\newblock Inflation stabilization and welfare: The case of a distorted steady
+  state.
+\newblock \emph{Journal of the European Economic Association}, 3\penalty0
+  (6):\penalty0 1185--1236, 2005.
+
+\bibitem{calvo1983}
+Guillermo~A. Calvo.
+\newblock Staggered prices in a utility-maximizing framework.
+\newblock \emph{Journal of Monetary Economics}, 12\penalty0 (3):\penalty0
+  383--398, 1983.
+\newblock \doi{10.1016/0304-3932(83)90060-0}.
+
+\bibitem{cochrane2023}
+John~H. Cochrane.
+\newblock \emph{The Fiscal Theory of the Price Level}.
+\newblock Princeton University Press, 2023.
+
+\bibitem{cgw2012}
+Olivier Coibion, Yuriy Gorodnichenko, and Johannes Wieland.
+\newblock The optimal inflation rate in new {Keynesian} models: Should central
+  banks raise their inflation targets in light of the zero lower bound?
+\newblock \emph{Review of Economic Studies}, 79\penalty0 (4):\penalty0
+  1371--1406, 2012.
+\newblock \doi{10.1093/restud/rds013}.
+
+\bibitem{dn2010}
+Tatiana Damjanovic and Charles Nolan.
+\newblock Relative price distortions and inflation persistence.
+\newblock \emph{Economic Journal}, 120\penalty0 (547):\penalty0 1080--1099,
+  2010.
+
+\bibitem{ew2003}
+Gauti~B. Eggertsson and Michael Woodford.
+\newblock The zero bound on interest rates and optimal monetary policy.
+\newblock \emph{Brookings Papers on Economic Activity}, 2003\penalty0
+  (1):\penalty0 139--233, 2003.
+\newblock \doi{10.1353/eca.2003.0010}.
+
+\bibitem{gali2015}
+Jordi Gal{\'i}.
+\newblock \emph{Monetary Policy, Inflation, and the Business Cycle: An
+  Introduction to the New Keynesian Framework and Its Applications}.
+\newblock Princeton University Press, second edition, 2015.
+
+\bibitem{gd2003}
+Andrzej Granas and James Dugundji.
+\newblock \emph{Fixed Point Theory}.
+\newblock Springer Monographs in Mathematics. Springer, New York, NY, 2003.
+\newblock ISBN 978-0-387-00173-9.
+\newblock \doi{10.1007/978-0-387-21593-8}.
+
+\bibitem{leeper1991}
+Eric~M. Leeper.
+\newblock Equilibria under `active' and `passive' monetary and fiscal policies.
+\newblock \emph{Journal of Monetary Economics}, 27\penalty0 (1):\penalty0
+  129--147, 1991.
+\newblock \doi{10.1016/0304-3932(91)90007-B}.
+
+\bibitem{sgu2007}
+Stephanie Schmitt-Groh{\'e} and Mart{\'i}n Uribe.
+\newblock Optimal simple and implementable monetary and fiscal rules.
+\newblock \emph{Journal of Monetary Economics}, 54\penalty0 (6):\penalty0
+  1702--1725, 2007.
+
+\bibitem{sims1994}
+Christopher~A. Sims.
+\newblock A simple model for study of the determination of the price level and
+  the interaction of monetary and fiscal policy.
+\newblock \emph{Economic Theory}, 4\penalty0 (3):\penalty0 381--399, 1994.
+\newblock \doi{10.1007/BF01215378}.
+
+\bibitem{werning2011}
+Ivan Werning.
+\newblock Managing a liquidity trap: Monetary and fiscal policy.
+\newblock NBER Working Paper 17344, National Bureau of Economic Research,
+  August 2011.
+
+\bibitem{woodford1994}
+Michael Woodford.
+\newblock Monetary policy and price level determinacy in a cash-in-advance
+  economy.
+\newblock \emph{Economic Theory}, 4\penalty0 (3):\penalty0 345--380, 1994.
+\newblock \doi{10.1007/BF01215377}.
+
+\bibitem{woodford1995}
+Michael Woodford.
+\newblock Price-level determinacy without control of a monetary aggregate.
+\newblock \emph{Carnegie-Rochester Conference Series on Public Policy},
+  43:\penalty0 1--46, 1995.
+
+\bibitem{woodford2003}
+Michael Woodford.
+\newblock \emph{Interest and Prices: Foundations of a Theory of Monetary
+  Policy}.
+\newblock Princeton University Press, Princeton, NJ, 2003.
+\newblock ISBN 0-691-01049-8.
+
+\bibitem{yun1996}
+Tack Yun.
+\newblock Nominal price rigidity, money supply endogeneity, and business
+  cycles.
+\newblock \emph{Journal of Monetary Economics}, 37\penalty0 (2):\penalty0
+  345--370, 1996.
+
+\bibitem{yun2005}
+Tack Yun.
+\newblock Optimal monetary policy with relative price distortions.
+\newblock \emph{American Economic Review}, 95\penalty0 (1):\penalty0 89--109,
+  2005.
+\newblock \doi{10.1257/0002828053828653}.
+
+\end{thebibliography}
+
+\appendix
+\section{Code}\label{app:code}
+The repository \url{https://github.com/tatashbar/nonlinear-calvo-invariant-price-range} contains the paper,
+the programs and the saved outputs. The computations use Python with NumPy. \texttt{unl.py} solves the block by damped iteration on $\log z$; \texttt{box.py} produces Table~\ref{tab:box}; \texttt{unls.py} handles CRRA utility; \texttt{unl2.py} runs the multiple-start and monotonicity checks; \texttt{frisch.py} checks Frisch elasticities below one. The file \texttt{outputs/README.md} of the repository lists the command and the output file behind each number.
+
+\end{document}

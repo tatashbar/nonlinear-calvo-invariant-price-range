@@ -1,0 +1,31 @@
+$ python unl.py
+phi 0.5 (Frisch 2.0 )
+ D0=1.0 y=0.001: Pi_t=1.05922 x_end=1.000000 err=8.5e-13 spread_across_guesses=0.0e+00
+ D0=1.0 y=0.01: Pi_t=1.05922 x_end=1.000000 err=9.6e-13 spread_across_guesses=0.0e+00
+ D0=1.0 y=0.1: Pi_t=1.05922 x_end=1.000000 err=9.8e-13 spread_across_guesses=0.0e+00
+ D0=1.0 y=0.5: Pi_t=1.05871 x_end=1.000000 err=9.3e-13 spread_across_guesses=1.1e-16
+ D0=1.0 y=1: Pi_t=1.00000 x_end=1.000000 err=0.0e+00 spread_across_guesses=0.0e+00
+ D0=1.0 y=2: Pi_t=0.64258 x_end=1.000000 err=9.1e-13 spread_across_guesses=5.4e-13
+ D0=1.0 y=10: Pi_t=0.13195 x_end=1.000000 err=8.3e-13 spread_across_guesses=5.3e-13
+ D0=2.0 y=0.001: Pi_t=1.05922 x_end=1.000000 err=9.9e-13 spread_across_guesses=0.0e+00
+ D0=2.0 y=0.01: Pi_t=1.05922 x_end=1.000000 err=9.8e-13 spread_across_guesses=0.0e+00
+ D0=2.0 y=0.1: Pi_t=1.05922 x_end=1.000000 err=9.2e-13 spread_across_guesses=3.5e-12
+ D0=2.0 y=0.5: Pi_t=1.05914 x_end=1.000000 err=8.7e-13 spread_across_guesses=0.0e+00
+ D0=2.0 y=1: Pi_t=1.03576 x_end=1.000000 err=7.3e-13 spread_across_guesses=0.0e+00
+ D0=2.0 y=2: Pi_t=0.64803 x_end=1.000000 err=8.9e-13 spread_across_guesses=3.9e-13
+ D0=2.0 y=10: Pi_t=0.13195 x_end=1.000000 err=7.8e-13 spread_across_guesses=5.6e-13
+phi 1.0 (Frisch 1.0 )
+ D0=1.0 y=0.001: Pi_t=1.05922 x_end=1.000000 err=8.0e-13 spread_across_guesses=0.0e+00
+ D0=1.0 y=0.01: Pi_t=1.05922 x_end=1.000000 err=8.7e-13 spread_across_guesses=0.0e+00
+ D0=1.0 y=0.1: Pi_t=1.05922 x_end=1.000000 err=8.5e-13 spread_across_guesses=7.5e-15
+ D0=1.0 y=0.5: Pi_t=1.05913 x_end=1.000000 err=7.9e-13 spread_across_guesses=0.0e+00
+ D0=1.0 y=1: Pi_t=1.00000 x_end=1.000000 err=0.0e+00 spread_across_guesses=0.0e+00
+ D0=1.0 y=2: Pi_t=0.63946 x_end=1.000000 err=9.4e-13 spread_across_guesses=7.5e-14
+ D0=1.0 y=10: Pi_t=0.13195 x_end=1.000000 err=8.4e-13 spread_across_guesses=2.9e-13
+ D0=2.0 y=0.001: Pi_t=1.05922 x_end=1.000000 err=9.2e-13 spread_across_guesses=0.0e+00
+ D0=2.0 y=0.01: Pi_t=1.05922 x_end=1.000000 err=7.5e-13 spread_across_guesses=0.0e+00
+ D0=2.0 y=0.1: Pi_t=1.05922 x_end=1.000000 err=8.0e-13 spread_across_guesses=0.0e+00
+ D0=2.0 y=0.5: Pi_t=1.05922 x_end=1.000000 err=9.7e-13 spread_across_guesses=0.0e+00
+ D0=2.0 y=1: Pi_t=1.05384 x_end=1.000000 err=8.7e-13 spread_across_guesses=0.0e+00
+ D0=2.0 y=2: Pi_t=0.64803 x_end=1.000000 err=4.5e-13 spread_across_guesses=1.0e-13
+ D0=2.0 y=10: Pi_t=0.13195 x_end=1.000000 err=9.3e-13 spread_across_guesses=3.4e-13

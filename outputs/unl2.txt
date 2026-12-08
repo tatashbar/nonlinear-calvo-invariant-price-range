@@ -1,0 +1,7 @@
+$ python unl2.py
+phi=0.5 D0=1.0: Pi_t(y) nonincreasing in y: True (max increase 2.2e-16); range 0.0660..1.05922; max spread over random guesses 6.6e-13; PV/P_t at y=1e-4,1e-2,1: 4.26e+05, 6.89e+03, 111
+phi=0.5 D0=1.3: Pi_t(y) nonincreasing in y: True (max increase 2.2e-16); range 0.0660..1.05922; max spread over random guesses 2.2e-12; PV/P_t at y=1e-4,1e-2,1: 4.39e+05, 7e+03, 111
+phi=0.5 D0=3.0: Pi_t(y) nonincreasing in y: True (max increase 2.2e-16); range 0.0660..1.05922; max spread over random guesses 1.0e-12; PV/P_t at y=1e-4,1e-2,1: 4.81e+05, 7.41e+03, 113
+phi=1.0 D0=1.0: Pi_t(y) nonincreasing in y: True (max increase 2.2e-16); range 0.0660..1.05922; max spread over random guesses 5.7e-10; PV/P_t at y=1e-4,1e-2,1: 4.52e+05, 7.13e+03, 111
+phi=1.0 D0=1.3: Pi_t(y) nonincreasing in y: True (max increase 2.2e-16); range 0.0660..1.05922; max spread over random guesses 8.9e-10; PV/P_t at y=1e-4,1e-2,1: 4.66e+05, 7.26e+03, 112
+phi=1.0 D0=3.0: Pi_t(y) nonincreasing in y: True (max increase 2.2e-16); range 0.0660..1.05922; max spread over random guesses 1.1e-08; PV/P_t at y=1e-4,1e-2,1: 5.13e+05, 7.72e+03, 118
