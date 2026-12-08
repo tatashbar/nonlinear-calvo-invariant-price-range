@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 8 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24960276 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24960277 .
+
 ## What this is
 
 A paper (`paper/price_range_lemma.pdf`, 13 pages, with its LaTeX source), the programs behind its numbers
