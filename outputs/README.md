@@ -15,6 +15,13 @@ initial dispersion `Δ₋₁`, `y` the initial normalized price level, and `err`
 `unl.txt` and `unl2.txt` compare starting guesses only through the first-period price level. Version 1.0 of the
 paper read them as showing a single solution; `multistart.txt` shows that the paths differ later.
 
-`frisch.py` repeats the check for `φ` = 2, 3, 5 and 10 against bounds of another form. For the larger values
-the iteration is slow and the run takes hours; no number in the paper depends on it, and its output is not
-saved in this version. The paper's statement about `φ = 2` rests on `box.txt`.
+`frisch.txt` (`python frisch.py`, about four hours) repeats the check for `φ` = 2, 3, 5 and 10, `Δ₋₁` in {1, 3} and six
+values of `y`, against bounds of another form, with three starting guesses per case; `spread` is the largest
+difference of `log z` across the guesses. No number in the paper depends on it. It was added after version 1.1
+and shows three things. All 48 cases converge (`err` below 1e-10) and stay inside the bounds. In ten cases the
+guesses reach different solutions (`spread` between 9 and 30): `φ` = 2 and 3 at `y` = 0.0001 and 0.01, and `φ` = 5
+at `y` = 0.01; this is the multiplicity of Section 8. In six cases the path does not return to the steady state
+within the 600 periods of the program (`x_end` far above one): `φ` = 5 at `y` = 0.0001, and `φ` = 10 at `y` = 0.0001
+and 0.01. For these cases the program does not show convergence; a longer horizon was not tried. The solver
+prints overflow warnings while it iterates in some of these cases; they are not kept in the file. The paper's
+statement about `φ = 2` rests on `box.txt`.
