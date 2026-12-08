@@ -1,0 +1,147 @@
+$ python multistart.py
+Part A. Three starting guesses: zero, half of log(1/y) (a guess of unl.py), and phi*log(m).
+phi=0.5 y=0.5 guess=zero: err=8e-13 x0/y=1.058713 fall= 12 peak_x=1.044 peak_Delta=1.608 PV/y=194.28 dist=0.00e+00 in_range=True end=4e-16
+phi=0.5 y=0.5 guess=half: err=6e-13 x0/y=1.058713 fall= 12 peak_x=1.044 peak_Delta=1.608 PV/y=194.28 dist=1.03e-12 in_range=True end=2e-16
+phi=0.5 y=0.5 guess=top : err=6e-13 x0/y=1.058713 fall= 12 peak_x=1.044 peak_Delta=1.608 PV/y=194.28 dist=1.03e-12 in_range=True end=2e-16
+phi=0.5 y=0.2 guess=zero: err=1e-12 x0/y=1.059223 fall= 36 peak_x=1.424 peak_Delta=5.681 PV/y=450.64 dist=0.00e+00 in_range=True end=4e-16
+phi=0.5 y=0.2 guess=half: err=9e-13 x0/y=1.059223 fall= 36 peak_x=1.424 peak_Delta=5.681 PV/y=450.64 dist=2.77e-12 in_range=True end=4e-16
+phi=0.5 y=0.2 guess=top : err=9e-13 x0/y=1.059223 fall= 36 peak_x=1.424 peak_Delta=5.681 PV/y=450.64 dist=2.77e-12 in_range=True end=4e-16
+phi=0.5 y=0.1 guess=zero: err=1e-12 x0/y=1.059224 fall= 55 peak_x=2.072 peak_Delta=16.32 PV/y=852.71 dist=0.00e+00 in_range=True end=4e-16
+phi=0.5 y=0.1 guess=half: err=9e-13 x0/y=1.059224 fall= 55 peak_x=2.072 peak_Delta=16.32 PV/y=852.71 dist=1.20e-13 in_range=True end=4e-16
+phi=0.5 y=0.1 guess=top : err=9e-13 x0/y=1.059224 fall= 55 peak_x=2.072 peak_Delta=16.32 PV/y=852.71 dist=1.20e-13 in_range=True end=4e-16
+phi=0.5 y=0.01 guess=zero: err=8e-13 x0/y=1.059224 fall=104 peak_x=3.961 peak_Delta=392.1 PV/y=6577.8 dist=0.00e+00 in_range=True end=4e-16
+phi=0.5 y=0.01 guess=half: err=8e-13 x0/y=1.059224 fall=115 peak_x=6.916 peak_Delta=529.3 PV/y=8221.8 dist=2.22e+00 in_range=True end=4e-16
+phi=0.5 y=0.01 guess=top : err=8e-13 x0/y=1.059224 fall=115 peak_x=6.916 peak_Delta=529.3 PV/y=8221.8 dist=2.22e+00 in_range=True end=4e-16
+phi=0.5 y=0.001 guess=zero: err=8e-13 x0/y=1.059224 fall=152 peak_x=6.282 peak_Delta=6280 PV/y=51662 dist=0.00e+00 in_range=True end=4e-16
+phi=0.5 y=0.001 guess=half: err=9e-13 x0/y=1.059224 fall=175 peak_x=21.86 peak_Delta=1.675e+04 PV/y=1.049e+05 dist=3.42e+00 in_range=True end=4e-16
+phi=0.5 y=0.001 guess=top : err=9e-13 x0/y=1.059224 fall=175 peak_x=21.86 peak_Delta=1.675e+04 PV/y=1.049e+05 dist=3.42e+00 in_range=True end=4e-16
+phi=1 y=0.5 guess=zero: err=8e-13 x0/y=1.059127 fall= 15 peak_x=1.19 peak_Delta=1.982 PV/y=196.38 dist=0.00e+00 in_range=True end=3e-16
+phi=1 y=0.5 guess=half: err=7e-13 x0/y=1.059127 fall= 15 peak_x=1.19 peak_Delta=1.982 PV/y=196.38 dist=6.89e-14 in_range=True end=2e-16
+phi=1 y=0.5 guess=top : err=7e-13 x0/y=1.059127 fall= 15 peak_x=1.19 peak_Delta=1.982 PV/y=196.38 dist=2.09e-12 in_range=True end=4e-16
+phi=1 y=0.2 guess=zero: err=9e-13 x0/y=1.059224 fall= 43 peak_x=2.359 peak_Delta=11.43 PV/y=474.11 dist=0.00e+00 in_range=True end=4e-16
+phi=1 y=0.2 guess=half: err=1e-12 x0/y=1.059224 fall= 43 peak_x=2.359 peak_Delta=11.43 PV/y=474.11 dist=2.05e-13 in_range=True end=2e-16
+phi=1 y=0.2 guess=top : err=7e-13 x0/y=1.059224 fall= 47 peak_x=2.921 peak_Delta=13.11 PV/y=495.17 dist=1.50e+00 in_range=True end=2e-16
+phi=1 y=0.1 guess=zero: err=9e-13 x0/y=1.059224 fall= 58 peak_x=2.813 peak_Delta=28.07 PV/y=884.99 dist=0.00e+00 in_range=True end=2e-16
+phi=1 y=0.1 guess=half: err=5e-13 x0/y=1.059224 fall= 62 peak_x=3.538 peak_Delta=35.17 PV/y=933.18 dist=2.28e+00 in_range=True end=2e-16
+phi=1 y=0.1 guess=top : err=7e-13 x0/y=1.059224 fall= 71 peak_x=5.824 peak_Delta=52.62 PV/y=1104.8 dist=2.26e+00 in_range=True end=7e-16
+phi=1 y=0.01 guess=zero: err=9e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=0.00e+00 in_range=True end=4e-16
+phi=1 y=0.01 guess=half: err=6e-13 x0/y=1.059224 fall=127 peak_x=14.91 peak_Delta=1491 PV/y=11854 dist=4.61e+00 in_range=True end=4e-16
+phi=1 y=0.01 guess=top : err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=4e-16
+phi=1 y=0.001 guess=zero: err=8e-13 x0/y=1.059224 fall=154 peak_x=7.049 peak_Delta=7049 PV/y=54174 dist=0.00e+00 in_range=True end=2e-16
+phi=1 y=0.001 guess=half: err=6e-13 x0/y=1.059224 fall=191 peak_x=59.25 peak_Delta=5.925e+04 PV/y=2.0403e+05 dist=6.91e+00 in_range=True end=2e-16
+phi=1 y=0.001 guess=top : err=9e-13 x0/y=1.059224 fall=231 peak_x=580.1 peak_Delta=5.252e+05 PV/y=1.2707e+06 dist=6.90e+00 in_range=True end=0e+00
+phi=2 y=0.5 guess=zero: err=8e-13 x0/y=1.059221 fall= 23 peak_x=1.858 peak_Delta=3.55 PV/y=203.51 dist=0.00e+00 in_range=True end=4e-16
+phi=2 y=0.5 guess=half: err=7e-13 x0/y=1.059221 fall= 23 peak_x=1.858 peak_Delta=3.55 PV/y=203.51 dist=9.02e-14 in_range=True end=1e-16
+phi=2 y=0.5 guess=top : err=1e-12 x0/y=1.059221 fall= 24 peak_x=1.963 peak_Delta=3.712 PV/y=204.91 dist=1.02e+00 in_range=True end=2e-16
+phi=2 y=0.2 guess=zero: err=9e-13 x0/y=1.059224 fall= 44 peak_x=2.515 peak_Delta=12.57 PV/y=479.36 dist=0.00e+00 in_range=True end=9e-16
+phi=2 y=0.2 guess=half: err=5e-13 x0/y=1.059224 fall= 45 peak_x=2.664 peak_Delta=13.32 PV/y=484.26 dist=3.05e+00 in_range=True end=1e-14
+phi=2 y=0.2 guess=top : err=8e-13 x0/y=1.059224 fall= 71 peak_x=11.82 peak_Delta=57.37 PV/y=859.04 dist=3.21e+00 in_range=True end=0e+00
+phi=2 y=0.1 guess=zero: err=7e-13 x0/y=1.059224 fall= 59 peak_x=2.98 peak_Delta=29.8 PV/y=896.27 dist=0.00e+00 in_range=True end=2e-16
+phi=2 y=0.1 guess=half: err=9e-13 x0/y=1.059224 fall= 65 peak_x=4.209 peak_Delta=42.09 PV/y=980.38 dist=4.60e+00 in_range=True end=7e-14
+phi=2 y=0.1 guess=top : err=9e-13 x0/y=1.059224 fall=107 peak_x=46.91 peak_Delta=455.9 PV/y=3824.6 dist=4.60e+00 in_range=True end=1e-16
+phi=2 y=0.01 guess=zero: err=7e-13 x0/y=1.059224 fall=108 peak_x=4.997 peak_Delta=499.7 PV/y=7069 dist=0.00e+00 in_range=True end=2e-16
+phi=2 y=0.01 guess=half: err=7e-13 x0/y=1.059224 fall=131 peak_x=18.77 peak_Delta=1877 PV/y=13639 dist=9.21e+00 in_range=True end=7e-14
+phi=2 y=0.01 guess=top : err=7e-13 x0/y=1.059224 fall=227 peak_x=4675 peak_Delta=4.547e+05 PV/y=1.046e+06 dist=9.21e+00 in_range=True end=1e-15
+phi=2 y=0.001 guess=zero: err=7e-13 x0/y=1.059224 fall=156 peak_x=7.908 peak_Delta=7908 PV/y=56973 dist=0.00e+00 in_range=True end=7e-16
+phi=2 y=0.001 guess=half: err=6e-13 x0/y=1.059224 fall=197 peak_x=83.67 peak_Delta=8.367e+04 PV/y=2.6555e+05 dist=1.38e+01 in_range=True end=5e-14
+phi=2 y=0.001 guess=top : err=6e-13 x0/y=1.059224 fall=347 peak_x=4.66e+05 peak_Delta=4.535e+08 PV/y=3.1179e+08 dist=1.38e+01 in_range=True end=1e-15
+Part B. phi=1, y=0.01: guesses that hold log z at phi*log(m) until date T and at zero afterwards.
+T= 90: err=8e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=0.00e+00 in_range=True end=7e-16
+T= 91: err=8e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=1.15e-14 in_range=True end=4e-16
+T= 92: err=8e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=2.72e-14 in_range=True end=2e-16
+T= 93: err=8e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=4.74e-14 in_range=True end=7e-16
+T= 94: err=8e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=7.50e-14 in_range=True end=4e-16
+T= 95: err=7e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=1.11e-13 in_range=True end=2e-16
+T= 96: err=1e-12 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=2.00e-13 in_range=True end=2e-16
+T= 97: err=9e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=1.17e-13 in_range=True end=2e-16
+T= 98: err=8e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=1.24e-14 in_range=True end=2e-16
+T= 99: err=7e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=1.19e-13 in_range=True end=4e-16
+T=100: err=9e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=3.57e-14 in_range=True end=2e-16
+T=101: err=9e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=1.22e-13 in_range=True end=2e-16
+T=102: err=9e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=7.75e-14 in_range=True end=2e-16
+T=103: err=7e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=1.51e-13 in_range=True end=2e-16
+T=104: err=8e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=4.28e-14 in_range=True end=4e-16
+T=105: err=9e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=6.70e-14 in_range=True end=4e-16
+T=106: err=7e-13 x0/y=1.059224 fall=106 peak_x=4.453 peak_Delta=445.3 PV/y=6809.3 dist=1.32e-13 in_range=True end=2e-16
+T=107: err=8e-13 x0/y=1.059224 fall=107 peak_x=4.717 peak_Delta=471.7 PV/y=6932.4 dist=4.49e+00 in_range=True end=2e-16
+T=108: err=1e-12 x0/y=1.059224 fall=108 peak_x=4.997 peak_Delta=499.7 PV/y=7066.2 dist=4.58e+00 in_range=True end=0e+00
+T=109: err=5e-13 x0/y=1.059224 fall=109 peak_x=5.293 peak_Delta=529.3 PV/y=7209.4 dist=4.59e+00 in_range=True end=4e-16
+T=110: err=7e-13 x0/y=1.059224 fall=110 peak_x=5.606 peak_Delta=560.6 PV/y=7362.2 dist=4.60e+00 in_range=True end=2e-16
+T=111: err=9e-13 x0/y=1.059224 fall=111 peak_x=5.938 peak_Delta=593.8 PV/y=7524.7 dist=4.60e+00 in_range=True end=0e+00
+T=112: err=7e-13 x0/y=1.059224 fall=112 peak_x=6.29 peak_Delta=629 PV/y=7697.2 dist=4.60e+00 in_range=True end=2e-16
+T=113: err=1e-12 x0/y=1.059224 fall=113 peak_x=6.662 peak_Delta=666.2 PV/y=7880.3 dist=4.60e+00 in_range=True end=2e-16
+T=114: err=7e-13 x0/y=1.059224 fall=114 peak_x=7.057 peak_Delta=705.7 PV/y=8074.3 dist=4.60e+00 in_range=True end=4e-16
+T=115: err=5e-13 x0/y=1.059224 fall=115 peak_x=7.475 peak_Delta=747.5 PV/y=8279.7 dist=4.60e+00 in_range=True end=2e-16
+T=116: err=8e-13 x0/y=1.059224 fall=116 peak_x=7.917 peak_Delta=791.7 PV/y=8497.1 dist=4.60e+00 in_range=True end=4e-16
+T=117: err=6e-13 x0/y=1.059224 fall=117 peak_x=8.386 peak_Delta=838.6 PV/y=8726.9 dist=4.60e+00 in_range=True end=4e-16
+T=118: err=9e-13 x0/y=1.059224 fall=118 peak_x=8.883 peak_Delta=888.3 PV/y=8969.8 dist=4.60e+00 in_range=True end=7e-16
+T=119: err=7e-13 x0/y=1.059224 fall=119 peak_x=9.409 peak_Delta=940.9 PV/y=9226.3 dist=4.61e+00 in_range=True end=2e-16
+T=120: err=6e-13 x0/y=1.059224 fall=120 peak_x=9.966 peak_Delta=996.6 PV/y=9497.2 dist=4.61e+00 in_range=True end=0e+00
+T=121: err=9e-13 x0/y=1.059224 fall=121 peak_x=10.56 peak_Delta=1056 PV/y=9783 dist=4.61e+00 in_range=True end=2e-16
+T=122: err=8e-13 x0/y=1.059224 fall=122 peak_x=11.18 peak_Delta=1118 PV/y=10084 dist=4.61e+00 in_range=True end=4e-16
+T=123: err=8e-13 x0/y=1.059224 fall=123 peak_x=11.84 peak_Delta=1184 PV/y=10402 dist=4.61e+00 in_range=True end=4e-16
+T=124: err=8e-13 x0/y=1.059224 fall=124 peak_x=12.55 peak_Delta=1254 PV/y=10737 dist=4.61e+00 in_range=True end=7e-16
+T=125: err=8e-13 x0/y=1.059224 fall=125 peak_x=13.29 peak_Delta=1329 PV/y=11091 dist=4.61e+00 in_range=True end=2e-16
+T=126: err=1e-12 x0/y=1.059224 fall=126 peak_x=14.08 peak_Delta=1407 PV/y=11463 dist=4.61e+00 in_range=True end=4e-16
+T=127: err=6e-13 x0/y=1.059224 fall=127 peak_x=14.91 peak_Delta=1491 PV/y=11854 dist=4.61e+00 in_range=True end=7e-16
+T=128: err=8e-13 x0/y=1.059224 fall=128 peak_x=15.79 peak_Delta=1579 PV/y=12267 dist=4.61e+00 in_range=True end=4e-16
+T=129: err=5e-13 x0/y=1.059224 fall=129 peak_x=16.73 peak_Delta=1672 PV/y=12701 dist=4.61e+00 in_range=True end=4e-16
+T=130: err=7e-13 x0/y=1.059224 fall=130 peak_x=17.72 peak_Delta=1771 PV/y=13158 dist=4.61e+00 in_range=True end=0e+00
+T=131: err=9e-13 x0/y=1.059224 fall=131 peak_x=18.77 peak_Delta=1876 PV/y=13639 dist=4.61e+00 in_range=True end=7e-16
+T=132: err=6e-13 x0/y=1.059224 fall=132 peak_x=19.88 peak_Delta=1987 PV/y=14145 dist=4.61e+00 in_range=True end=0e+00
+T=133: err=8e-13 x0/y=1.059224 fall=133 peak_x=21.05 peak_Delta=2105 PV/y=14677 dist=4.61e+00 in_range=True end=0e+00
+T=134: err=5e-13 x0/y=1.059224 fall=134 peak_x=22.3 peak_Delta=2229 PV/y=15236 dist=4.60e+00 in_range=True end=4e-16
+T=135: err=7e-13 x0/y=1.059224 fall=135 peak_x=23.62 peak_Delta=2360 PV/y=15824 dist=4.60e+00 in_range=True end=4e-16
+T=136: err=5e-13 x0/y=1.059224 fall=136 peak_x=25.02 peak_Delta=2499 PV/y=16442 dist=4.60e+00 in_range=True end=1e-16
+T=137: err=7e-13 x0/y=1.059224 fall=137 peak_x=26.5 peak_Delta=2646 PV/y=17092 dist=4.60e+00 in_range=True end=2e-16
+T=138: err=1e-12 x0/y=1.059224 fall=138 peak_x=28.06 peak_Delta=2802 PV/y=17775 dist=4.60e+00 in_range=True end=3e-16
+T=139: err=7e-13 x0/y=1.059224 fall=139 peak_x=29.72 peak_Delta=2965 PV/y=18492 dist=4.60e+00 in_range=True end=2e-16
+T=140: err=5e-13 x0/y=1.059224 fall=140 peak_x=31.48 peak_Delta=3138 PV/y=19246 dist=4.60e+00 in_range=True end=4e-16
+T=141: err=8e-13 x0/y=1.059224 fall=141 peak_x=33.34 peak_Delta=3320 PV/y=20037 dist=4.60e+00 in_range=True end=4e-16
+T=142: err=6e-13 x0/y=1.059224 fall=142 peak_x=35.3 peak_Delta=3510 PV/y=20868 dist=4.60e+00 in_range=True end=2e-16
+T=143: err=5e-13 x0/y=1.059224 fall=143 peak_x=37.38 peak_Delta=3710 PV/y=21741 dist=4.60e+00 in_range=True end=7e-16
+T=144: err=1e-12 x0/y=1.059224 fall=144 peak_x=39.57 peak_Delta=3917 PV/y=22657 dist=4.60e+00 in_range=True end=7e-16
+T=145: err=5e-13 x0/y=1.059224 fall=145 peak_x=41.88 peak_Delta=4132 PV/y=23619 dist=4.60e+00 in_range=True end=2e-16
+T=146: err=7e-13 x0/y=1.059224 fall=146 peak_x=44.32 peak_Delta=4351 PV/y=24627 dist=4.60e+00 in_range=True end=7e-16
+T=147: err=6e-13 x0/y=1.059224 fall=147 peak_x=46.88 peak_Delta=4572 PV/y=25685 dist=4.60e+00 in_range=True end=2e-16
+T=148: err=7e-13 x0/y=1.059224 fall=148 peak_x=49.57 peak_Delta=4788 PV/y=26793 dist=4.60e+00 in_range=True end=2e-16
+T=149: err=9e-13 x0/y=1.059224 fall=149 peak_x=52.36 peak_Delta=4990 PV/y=27952 dist=4.60e+00 in_range=True end=2e-16
+T=150: err=7e-13 x0/y=1.059224 fall=150 peak_x=55.23 peak_Delta=5158 PV/y=29164 dist=4.60e+00 in_range=True end=4e-16
+T=151: err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=2e-16
+T=152: err=8e-13 x0/y=1.059224 fall=152 peak_x=60.8 peak_Delta=5164 PV/y=31727 dist=4.59e+00 in_range=True end=4e-16
+T=153: err=7e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=0e+00
+T=154: err=9e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=4e-16
+T=155: err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=2e-16
+T=156: err=7e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=7e-16
+T=157: err=9e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=7e-16
+T=158: err=7e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=2e-16
+T=159: err=1e-12 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=7e-16
+T=160: err=9e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=2e-16
+T=161: err=9e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=4e-16
+T=162: err=9e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=7e-16
+T=163: err=9e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=2e-16
+T=164: err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=2e-16
+T=165: err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=7e-16
+T=166: err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=4e-16
+T=167: err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=2e-16
+T=168: err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=4e-16
+T=169: err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=2e-16
+T=170: err=8e-13 x0/y=1.059224 fall=151 peak_x=58.12 peak_Delta=5253 PV/y=30425 dist=4.60e+00 in_range=True end=7e-16
+distinct fall dates among converged solves: 47, from 106 to 152; consecutive: True
+peak_x from 4.453 to 60.8; PV/y from 6809.3 to 31727
+Part C. phi=1, y=0.01, guess zero: the path around the fall.
+s=  0 z=99.997 x=0.010592 Delta=1.0592 x_s/x_(s-1)=1.05922
+s= 50 z=99.993 x=0.18809 Delta=18.809 x_s/x_(s-1)=1.05922
+s=100 z=99.916 x=3.3401 Delta=334.01 x_s/x_(s-1)=1.05922
+s=104 z=99.742 x=4.2045 Delta=420.45 x_s/x_(s-1)=1.05922
+s=105 z=99.483 x=4.4535 Delta=445.35 x_s/x_(s-1)=1.05922
+s=106 z=1.1161 x=1.4718 Delta=1.7499 x_s/x_(s-1)=0.33047
+s=107 z=1.0246 x=1.2482 Delta=1.3058 x_s/x_(s-1)=0.84809
+s=108 z=1.0097 x=1.1553 Delta=1.1771 x_s/x_(s-1)=0.92560
+s=110 z=1.0026 x=1.073 Delta=1.0785 x_s/x_(s-1)=0.97150
+s=120 z=1 x=1.0035 Delta=1.0036 x_s/x_(s-1)=0.99882
+s=150 z=1 x=1 Delta=1 x_s/x_(s-1)=1.00000
+Part D. Residual of the fixed point in 60-digit arithmetic (needs mpmath), phi=1, y=0.01.
+T=106: fall=106 err=7.3e-13 residual in 60 digits=5.24e-13
+T=125: fall=125 err=8.5e-13 residual in 60 digits=3.81e-13
+T=150: fall=150 err=7.2e-13 residual in 60 digits=4.31e-13

@@ -34,14 +34,14 @@
 \title{An Invariant Price Range for the Nonlinear Calvo Model}
 \author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
 represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version v1.0, 8 December 2026}
+\date{Version v1.1, 8 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-We study the nonlinear Calvo pricing block when the marginal utility of nominal spending is held constant, as it is under an interest-rate peg. We ask whether a price path exists, and converges, from an arbitrary initial price level and an arbitrary initial price dispersion. The difficulty is that the reset-price map is decreasing (higher reset prices lower demand and marginal cost), so monotone fixed-point arguments do not apply, and price dispersion enters marginal cost through a backward-looking state for which direct bounds explode. A change of variables removes both problems. In the integrals $X=\int p^{1-\eta}$ and $D=\int p^{-\eta}$ the Calvo recursion is linear, and the reset condition becomes a weighted mean of a power of $R=D/X$, which is itself a weighted mean of reciprocal prices. Two mean properties then give an invariant range for reset prices that depends only on the initial state. With log utility the range is $[m^{-\varphi^2},m^{\varphi}]$, where $m$ is initial dispersion divided by the initial normalized price level, and it is invariant whenever the Frisch elasticity $1/\varphi$ is at least one. With CRRA utility a symmetric range is invariant whenever $\varphi(1+|1-1/\sigma|)\le 1$. The range yields existence by the Schauder--Tychonoff theorem, convergence to the steady state, uniqueness from the steady state, and a deep-deflation lemma: as the initial price level goes to zero, every solution's inflation goes to the Calvo ceiling $\theta^{-1/(\eta-1)}$, uniformly. We explain why no range of this form exists when the Frisch elasticity is below one, and report numerical checks.
+We study the nonlinear Calvo pricing block when the marginal utility of nominal spending is held constant, as it is under an interest-rate peg. We ask whether a price path exists, and converges, from an arbitrary initial price level and an arbitrary initial price dispersion. The difficulty is that the reset-price map is decreasing (higher reset prices lower demand and marginal cost), so monotone fixed-point arguments do not apply, and price dispersion enters marginal cost through a backward-looking state for which direct bounds explode. A change of variables removes both problems. In the integrals $X=\int p^{1-\eta}$ and $D=\int p^{-\eta}$ the Calvo recursion is linear, and the reset condition becomes a weighted mean of a power of $R=D/X$, which is itself a weighted mean of reciprocal prices. Two mean properties then give an invariant range for reset prices that depends only on the initial state. With log utility the range is $[m^{-\varphi^2},m^{\varphi}]$, where $m$ is initial dispersion divided by the initial normalized price level, and it is invariant whenever the Frisch elasticity $1/\varphi$ is at least one. With CRRA utility a symmetric range is invariant whenever $\varphi(1+|1-1/\sigma|)\le 1$. The range yields existence by the Schauder--Tychonoff theorem, convergence to the steady state, uniqueness from the steady state, and a deep-deflation lemma: as the initial price level goes to zero, every solution's inflation goes to the Calvo ceiling $\theta^{-1/(\eta-1)}$, uniformly. We explain why no range of this form exists when the Frisch elasticity is below one, and report numerical checks. In these computations the solution is not unique after a large deflation: the computed solutions share the first-period price level and differ in the date at which the price level, after climbing above its steady-state value, falls back.
 
 \medskip
 \noindent\textbf{Keywords:} Calvo pricing; price dispersion; nonlinear New Keynesian model; existence of
@@ -66,7 +66,7 @@ The contribution is a change of variables that removes both obstacles. Write $X_
 
 From the invariant range follow existence (Theorem~\ref{thm:exist}, by the Schauder--Tychonoff theorem on a product of compact intervals), convergence to the steady state (Theorem~\ref{thm:exist}), the fact that every bounded solution lies in the range when the condition is strict (Proposition~\ref{prop:allin}), and uniqueness of the solution that starts at the steady state (Proposition~\ref{prop:unique}). A separate \emph{deep-deflation lemma} (Lemma~\ref{lem:deep}) holds for every Frisch elasticity with log utility: as $y\to0$, each reset price relative to $y$ goes to infinity, uniformly over solutions, so inflation goes to the Calvo ceiling $\Pib=\theta^{-1/(\eta-1)}$ in every period. Consequently, the nominal present value of any stream of capped taxes diverges after a deep enough deflation whenever $\beta\Pib\ge1$ (Corollary~\ref{cor:value}). This is the property used in the companion paper on fiscal selection in a sticky-price game (\hyperlink{cite.companion}{Atashbar}, \hyperlink{cite.companion}{2026}).
 
-The results are sharp in one respect and not in another. Ranges of this form do not exist for $\varphi>1$ (Remark~\ref{rem:phi}); the algebra that closes the range forces its ends apart. Solutions nevertheless exist and converge numerically at $\varphi=2$, so the range is a sufficient tool rather than a boundary for existence. Global uniqueness from an arbitrary initial state is open.
+The results are sharp in one respect and not in another. Ranges of this form do not exist for $\varphi>1$ (Remark~\ref{rem:phi}); the algebra that closes the range forces its ends apart. Solutions nevertheless exist and converge numerically at $\varphi=2$, so the range is a sufficient tool rather than a boundary for existence. Global uniqueness fails in the computations: from an initial price level well below its steady-state value the iteration reaches several solutions, which differ in the date at which the price level returns (Section~\ref{sec:num}). None of the results above needs uniqueness.
 
 \section{Related literature}
 
@@ -204,7 +204,7 @@ Let $\sigma=1$ and $0<\varphi\le1$. From $y=\Delta_{-1}=1$ the only bounded solu
 Let $b=\sup z$ and $a=\inf z$, both finite and positive. With $m=1$, (M1) puts every $R_t$ in $[\min(1,1/b),\max(1,1/a)]$, and (M2) gives $b\le\max(1,1/a)^{\varphi}$ and $a\ge\min(1,1/b)^{\varphi}$. If $b\le1$, the second inequality gives $a\ge1$, so $a=b=1$. Suppose $b>1$. Then $a<1$, $b\le a^{-\varphi}$ and $a\ge b^{-\varphi}$, so $\log b\le\varphi^2\log b$. For $\varphi<1$ this is impossible. For $\varphi=1$ it gives $ab=1$, so every $R_t\le b$. As in the proof of Theorem~\ref{thm:exist}(b), the number $1/z_s$ carries a weight of at least some $\delta>0$ in $z_s=\sum_k\omega_{s,k}R_{s+k}$, because the solution is bounded; so $z_s\le(1-\delta)b+\delta/z_s$. Along a subsequence with $z_s\to b$ this gives $b\le(1-\delta)b+\delta/b$, that is $b\le1$, a contradiction.
 \end{proof}
 
-Near the steady state the block is the textbook linear one. With log utility and $\lambda$ fixed, $\hat c=-\hat p$ and inflation satisfies $\pi_s=\beta\pi_{s+1}-\tilde\kappa\hat p_s$ with $\tilde\kappa=(1-\theta)(1-\beta\theta)(1+\varphi)/\theta$. The stable root $\rho\in(0,1)$ of $\beta\rho^2-(1+\beta+\tilde\kappa)\rho+1=0$ gives the unique bounded solution $\hat p_s=\rho^{s+1}\hat p_{-1}$ of the linearized block, so to first order uniqueness also holds near the steady state. Global uniqueness from an arbitrary initial state is open.
+Near the steady state the block is the textbook linear one. With log utility and $\lambda$ fixed, $\hat c=-\hat p$ and inflation satisfies $\pi_s=\beta\pi_{s+1}-\tilde\kappa\hat p_s$ with $\tilde\kappa=(1-\theta)(1-\beta\theta)(1+\varphi)/\theta$. The stable root $\rho\in(0,1)$ of $\beta\rho^2-(1+\beta+\tilde\kappa)\rho+1=0$ gives the unique bounded solution $\hat p_s=\rho^{s+1}\hat p_{-1}$ of the linearized block, so to first order uniqueness also holds near the steady state. Far from the steady state, after a large deflation, uniqueness fails in the computations of Section~\ref{sec:num}.
 
 \section{Numerical checks}\label{sec:num}
 
@@ -212,7 +212,44 @@ We solve \eqref{eq:R}--\eqref{eq:D} by damped fixed-point iteration on $\log z$,
 
 \input{box_table.tex}
 
-Three findings. Every computed path lies inside $I(m)$, including at $\varphi=2$, where Lemma~\ref{lem:box} does not apply. The upper end of the range is close to tight after deep deflations: the first reset is close to $m^{\varphi}$. And $z_0/y$ is very large for small $y$, so first-period inflation equals the Calvo ceiling to the printed precision, as Lemma~\ref{lem:deep} predicts. Separately, the iteration was started from several guesses. With three starting guesses at seven values of $y$ from $10^{-3}$ to $10$ ($\varphi\in\{0.5,1\}$, $\Delta_{-1}\in\{1,2\}$), and with two random starting guesses per point on a 60-point grid of $y$ from $10^{-4}$ to $20$ ($\varphi\in\{0.5,1\}$, $\Delta_{-1}\in\{1,1.3,3\}$), all iterations reached the same solution, with a largest difference of $10^{-8}$ in the log of the first-period price level, and first-period inflation was non-increasing in $y$. For CRRA utility at $(\sigma,\varphi)\in\{(2,0.5),(2,0.6),(0.5,0.4),(0.5,0.45)\}$ every path converges and stays in the symmetric range; at $(2,1)$ and $(0.5,1)$, outside the condition, solutions still converge but leave the range.
+Three findings. Every computed path lies inside $I(m)$, including at $\varphi=2$, where Lemma~\ref{lem:box} does not apply. The upper end of the range is close to tight after deep deflations: the first reset is close to $m^{\varphi}$. And $z_0/y$ is very large for small $y$, so first-period inflation equals the Calvo ceiling to the printed precision, as Lemma~\ref{lem:deep} predicts. Separately, the iteration was started from several guesses. With three starting guesses at seven values of $y$ from $10^{-3}$ to $10$ ($\varphi\in\{0.5,1\}$, $\Delta_{-1}\in\{1,2\}$), and with two random starting guesses per point on a 60-point grid of $y$ from $10^{-4}$ to $20$ ($\varphi\in\{0.5,1\}$, $\Delta_{-1}\in\{1,1.3,3\}$), all iterations gave the same first-period price level, with a largest difference of $10^{-8}$ in its log, and first-period inflation was non-increasing in $y$. Version 1.0 of this paper concluded that all iterations reached the same solution. That was wrong: those two programs compare only the first-period price level, and after a large deflation the paths differ later, as described at the end of this section. For CRRA utility at $(\sigma,\varphi)\in\{(2,0.5),(2,0.6),(0.5,0.4),(0.5,0.45)\}$ every path converges and stays in the symmetric range; at $(2,1)$ and $(0.5,1)$, outside the condition, solutions still converge but leave the range.
+
+\paragraph{Several solutions after a large deflation.} A comparison of whole paths across starting guesses (\texttt{multistart.py}) shows that the solution is not unique when $y$ is well below one. Take $\varphi=1$, $y=0.01$ and $\Delta_{-1}=1$, so $m=100$. In every computed solution the reset price stays close to $m^{\varphi}=100$ until some date $T$ (never below 84) while the price level climbs at or close to the Calvo ceiling (5.92\% a period) to a peak above its steady-state value. Then, at date $T$, resetting firms post a price between 1.00 and 1.12, the price level falls in that one period to between 1.32 and 1.47, and the path converges to the steady state from there. The iteration finds one such solution for each date $T$ from 106 to 152, 47 in all. They have the same first-period price level and differ afterwards: the peak of the normalized price level ranges from 4.5 ($T=106$) to 61 ($T=152$), the peak of dispersion from 445 to about 5{,}250, and the present value of a unit tax stream relative to the inherited price level, $\sum_k\beta^kx_k/y$, from 6{,}809 to 31{,}727. Each has a fixed-point residual below $10^{-12}$ in $\log z$; for three of them ($T=106$, 125, 150) the residual was recomputed in 60-digit arithmetic and is below $10^{-12}$ as well. Guesses with a fall at dates 90 to 105 converge to the solution with $T=106$, and guesses with a fall at dates 153 to 170 converge to the one with $T=151$.
+
+Table~\ref{tab:multi} shows the comparison also at other parameters, for three starting guesses: $\log z\equiv0$, $\log z\equiv\tfrac12\log(1/y)$, which is one of the guesses of the earlier check, and $\log z\equiv\varphi\log m$. The three reach the same path at $y=0.5$ when $\varphi\le1$, and different paths at $y\le0.01$ for every $\varphi$ tried. In every row the first-period price level is the same across guesses.
+
+\begin{table}[ht]\centering\footnotesize
+\caption{Whole paths from three starting guesses ($\sigma=1$, $\Delta_{-1}=1$): the date at which the price level falls back, and its peak}\label{tab:multi}
+\begin{tabular}{rrcccccc}\toprule
+ & & \multicolumn{3}{c}{Date of the fall} & \multicolumn{3}{c}{Peak of $x$}\\\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$\varphi$ & $y$ & zero & half & top & zero & half & top\\\midrule
+0.5 & 0.5 & 12 & 12 & 12 & 1.04 & 1.04 & 1.04\\
+0.5 & 0.2 & 36 & 36 & 36 & 1.42 & 1.42 & 1.42\\
+0.5 & 0.1 & 55 & 55 & 55 & 2.07 & 2.07 & 2.07\\
+0.5 & 0.01 & 104 & 115 & 115 & 3.96 & 6.92 & 6.92\\
+0.5 & 0.001 & 152 & 175 & 175 & 6.28 & 21.9 & 21.9\\
+\addlinespace
+1 & 0.5 & 15 & 15 & 15 & 1.19 & 1.19 & 1.19\\
+1 & 0.2 & 43 & 43 & 47 & 2.36 & 2.36 & 2.92\\
+1 & 0.1 & 58 & 62 & 71 & 2.81 & 3.54 & 5.82\\
+1 & 0.01 & 106 & 127 & 151 & 4.45 & 14.9 & 58.1\\
+1 & 0.001 & 154 & 191 & 231 & 7.05 & 59.2 & 580\\
+\addlinespace
+2 & 0.5 & 23 & 23 & 24 & 1.86 & 1.86 & 1.96\\
+2 & 0.2 & 44 & 45 & 71 & 2.51 & 2.66 & 11.8\\
+2 & 0.1 & 59 & 65 & 107 & 2.98 & 4.21 & 46.9\\
+2 & 0.01 & 108 & 131 & 227 & 5.00 & 18.8 & 4{,}675\\
+2 & 0.001 & 156 & 197 & 347 & 7.91 & 83.7 & $4.66\times10^{5}$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.86\linewidth}{\footnotesize The guesses are $\log z\equiv0$ (zero), $\log z\equiv\tfrac12\log(1/y)$ (half) and $\log z\equiv\varphi\log m$ (top). The date of the fall is the first date at which $\log z$ is below half of $\varphi\log m$. All solves have a residual below $10^{-12}$. The iteration uses a damping factor of 0.5; which solution a guess reaches depends on it (with a factor of 0.3 some entries move to the next date).}
+\end{table}
+
+The two mean properties suggest why. While resets are far above the price level the resetting firms sell almost nothing, so by \eqref{eq:P} the price level rises at or close to the ceiling and by (M1) $R_t$ stays close to $m$; by (M2) each reset is then a mean of values close to $m^{\varphi}$. A fall of the price level at date $T$ lowers $x^{\eta-1}$, and with it the weight of every later period in \eqref{eq:R}, by a factor of at least 250 in the example above, so resets before $T$ hardly depend on what happens from $T$ on. This is why the date of the fall is not pinned down by the resets before it. It does not explain where the range of dates begins or ends, and it is an account of what is computed, not a proof.
+
+All the solutions of this paragraph and of Table~\ref{tab:multi} lie in $I(m)$ and end at the steady state, consistent with Theorem~\ref{thm:exist}(b) for $\varphi\le1$, and those with $y\le0.2$ have first-period inflation equal to the ceiling to four decimals, in line with Lemma~\ref{lem:deep}. What differs across them is the height and the length of the overshoot. In these computations the earliest fall is the one reached from $\log z\equiv0$; whether a solution with an earlier fall exists, in particular one in which the price level does not rise above its steady-state value, is open. Quantities that depend on the path beyond the first period, such as the value of capped taxes at a given $y$, therefore depend on which solution is selected.
 
 \section{Use in a fiscal-selection argument}\label{sec:app}
 
@@ -223,11 +260,11 @@ The application that motivated these results is a sequential game between househ
 \item after a deep enough deflation the present value of capped taxes along such a continuation is large enough to back any nominal debt (Corollary~\ref{cor:value}), which needs $\beta\Pib\ge1$;
 \item a re-anchored continuation can be chosen so that the deviant's reset price is not optimal on it, which uses the uniform statement of Lemma~\ref{lem:deep} with $k=0$.
 \end{enumerate}
-With linear labor cost all four are immediate, because the reset price is $\mu\chi/\lambda$ along any constant-$\lambda$ path. The results here extend them to curved labor cost with a Frisch elasticity of at least one under log utility, and to CRRA utility under $\kappa<1$. When prices are very sticky ($\beta\Pib<1$), the companion paper (\hyperlink{cite.companion}{Atashbar}, \hyperlink{cite.companion}{2026}) shows that no strategy that holds the peg with capped taxes keeps an equilibrium after every history. When $\beta\Pib\ge1$, the deep-deflation property is what lets a re-anchoring strategy do so.
+With linear labor cost all four are immediate, because the reset price is $\mu\chi/\lambda$ along any constant-$\lambda$ path. The results here extend them to curved labor cost with a Frisch elasticity of at least one under log utility, and to CRRA utility under $\kappa<1$. When prices are very sticky ($\beta\Pib<1$), the companion paper (\hyperlink{cite.companion}{Atashbar}, \hyperlink{cite.companion}{2026}) shows that no strategy that holds the peg with capped taxes keeps an equilibrium after every history. When $\beta\Pib\ge1$, the deep-deflation property is what lets a re-anchoring strategy do so. None of the four properties needs the continuation to be unique: Lemma~\ref{lem:deep} and Corollary~\ref{cor:value} hold uniformly over the solutions they cover. Since in the computations the continuation is not unique after a large deflation (Section~\ref{sec:num}), a strategy has to name the continuation it selects, and the size of the boom and of the overshoot that follow depends on that choice.
 
 \section{Conclusion}
 
-Writing the Calvo block in the integrals $\int p^{1-\eta}$ and $\int p^{-\eta}$ makes the price recursion linear and turns the dispersion term in marginal cost into a mean of reciprocal prices. With a constant marginal utility of nominal spending, this gives an explicit invariant range for reset prices that depends only on the initial state, and with it existence, convergence, uniqueness from the steady state, and uniform behaviour after deep deflations. The open questions are a Frisch elasticity below one, where solutions exist numerically but no range of this form is invariant, global uniqueness, and paths along which the marginal utility of nominal spending varies, as it does when the policy rate moves.
+Writing the Calvo block in the integrals $\int p^{1-\eta}$ and $\int p^{-\eta}$ makes the price recursion linear and turns the dispersion term in marginal cost into a mean of reciprocal prices. With a constant marginal utility of nominal spending, this gives an explicit invariant range for reset prices that depends only on the initial state, and with it existence, convergence, uniqueness from the steady state, and uniform behaviour after deep deflations. In the computations the solution is not unique after a large deflation: we find a family of solutions that differ in the date at which the price level returns. The open questions are a Frisch elasticity below one, where solutions exist numerically but no range of this form is invariant, a proof and a full description of the multiplicity found numerically, and paths along which the marginal utility of nominal spending varies, as it does when the policy rate moves.
 
 \section{How this work was carried out}\label{sec:ai}
 
@@ -247,13 +284,21 @@ Proposition~\ref{prop:unique}. It also defined a bounded solution, wrote the exp
 Theorem~\ref{thm:existsigma} with an absolute value, and stated Lemma~\ref{lem:deep} for all solutions
 under log utility, which is what its proof gives. The programs were run again on another occasion and reproduce the numbers of
 Section~\ref{sec:num}.
+Version 1.1 corrects one finding of Section~\ref{sec:num} and one sentence of the limits below. Version 1.0
+said that all starting guesses reached the same solution; they reach the same first-period price level
+and, after a large deflation, different paths. The correction came from comparing whole paths, with a program
+added in this version (\texttt{multistart.py}). No lemma, theorem, proposition or corollary is changed. The
+multiplicity is computed, not proved. The numbers of the new passage and of Table~\ref{tab:multi} were
+computed again in a separate AI-assisted reading, with a solver written independently and at several
+truncation lengths.
 
 \textbf{Limits:} The marginal utility of nominal spending is constant throughout, as under an interest-rate
 peg; paths along which it varies are not covered. The invariant range is proved for a Frisch elasticity of
 at least one with log utility, and under $\varphi(1+|1-1/\sigma|)\le1$ with CRRA utility. For a Frisch
 elasticity below one, existence and convergence are computed, not proved. Uniqueness is proved only from
-the steady state, among bounded solutions; from other initial states it is supported by the computations with several starting
-guesses and is otherwise open. The numerical checks use one calibration of $(\beta,\theta,\eta)$.
+the steady state, among bounded solutions. From initial price levels well below the steady state the computations find several
+solutions; how many there are, whether one exists in which the price level does not overshoot, and which
+one an application should select are open. The numerical checks use one calibration of $(\beta,\theta,\eta)$.
 
 \begin{thebibliography}{99}
 \providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
@@ -419,6 +464,6 @@ Tack Yun.
 \appendix
 \section{Code}\label{app:code}
 The repository \url{https://github.com/tatashbar/nonlinear-calvo-invariant-price-range} contains the paper,
-the programs and the saved outputs. The computations use Python with NumPy. \texttt{unl.py} solves the block by damped iteration on $\log z$; \texttt{box.py} produces Table~\ref{tab:box}; \texttt{unls.py} handles CRRA utility; \texttt{unl2.py} runs the multiple-start and monotonicity checks; \texttt{frisch.py} checks Frisch elasticities below one. The file \texttt{outputs/README.md} of the repository lists the command and the output file behind each number.
+the programs and the saved outputs. The computations use Python with NumPy. \texttt{unl.py} solves the block by damped iteration on $\log z$; \texttt{box.py} produces Table~\ref{tab:box}; \texttt{unls.py} handles CRRA utility; \texttt{unl2.py} runs the multiple-start and monotonicity checks on the first-period price level; \texttt{multistart.py} compares whole paths across starting guesses (Table~\ref{tab:multi} and the family of solutions of Section~\ref{sec:num}); \texttt{frisch.py} checks Frisch elasticities below one. The file \texttt{outputs/README.md} of the repository lists the command and the output file behind each number.
 
 \end{document}

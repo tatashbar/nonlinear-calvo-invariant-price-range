@@ -1,12 +1,12 @@
 # An Invariant Price Range for the Nonlinear Calvo Model
 
-Tohid Atashbar. Version v1.0, 8 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.1, 8 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24960276 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24960277 .
 
 ## What this is
 
-A paper (`paper/price_range_lemma.pdf`, 13 pages, with its LaTeX source), the programs behind its numbers
+A paper (`paper/price_range_lemma.pdf`, 14 pages, with its LaTeX source), the programs behind its numbers
 (`code/`) and their saved outputs (`outputs/`).
 
 It is the companion of "Selecting the Fiscal Theory in a Sticky-Price Game: Re-Anchoring, Off-Path Booms and
@@ -39,6 +39,12 @@ is decreasing, so monotone fixed-point arguments do not apply, and direct bounds
 - Uniqueness of the solution that starts at the steady state (Proposition 2).
 - Why no range of this form exists for a Frisch elasticity below one (Remark 1), and numerical checks
   (Table 1).
+- Several solutions after a large deflation (Section 8, Table 2). When the initial price level is well below its
+  steady-state value, different starting guesses reach different solutions. They share the first-period
+  price level. They differ in the date at which the price level, after climbing above its steady-state
+  value, falls back: for `φ = 1` and an initial price level of 0.01 there is one computed solution for
+  each date from 106 to 152. This is computed, not proved; the numbers were computed again with an
+  independently written solver.
 
 ## What is known and is used as such
 
@@ -55,13 +61,25 @@ is decreasing, so monotone fixed-point arguments do not apply, and direct bounds
 - The range is proved for a Frisch elasticity of at least one with log utility, and under
   `φ(1 + |1 - 1/σ|) ≤ 1` with CRRA utility. For a Frisch elasticity below one, existence and convergence are
   computed, not proved.
-- Uniqueness is proved only from the steady state. From other initial states it is supported by computations
-  with several starting guesses and is otherwise open.
+- Uniqueness is proved only from the steady state. From initial price levels well below the steady state the
+  computations find several solutions. How many there are, whether one exists in which the price level does not overshoot,
+  and which one an application should select are open.
 - The numerical checks use one calibration (`β = 0.99`, `θ = 0.75`, `η = 6`).
+
+## Changes in version 1.1
+
+Version 1.0 said, in Section 8 and in the limits of the last section, that all starting guesses of the
+iteration reached the same solution. That was wrong. The two programs behind the sentence (`unl.py`,
+`unl2.py`) compare only the first-period price level, which is the same across guesses. A comparison of
+whole paths (`code/multistart.py`, `outputs/multistart.txt`, added in this version) shows that after a
+large deflation the paths differ later. Version 1.1 corrects the two sentences, reports the solutions found
+(Section 8, Table 2), and adjusts the abstract, the introduction, the application section and the
+conclusion to match. No lemma, theorem, proposition or corollary changes.
 
 ## How to check
 
-Python 3 with `numpy`. Run the programs from inside `code/`. `outputs/README.md` lists the command and the
+Python 3 with `numpy`. The last part of `multistart.py` also uses `mpmath` and is skipped without it. Run the
+programs from inside `code/`. `outputs/README.md` lists the command and the
 output file behind each number. To rebuild the paper: `pdflatex price_range_lemma.tex`, three times, in
 `paper/`; the reference list is written out in the source, so no bibliography program is needed.
 
